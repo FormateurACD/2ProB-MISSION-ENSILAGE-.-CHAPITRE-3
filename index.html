@@ -326,7 +326,7 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 </style>
 <style>
 
-/* Bacté-Pote : mouvement discret pendant les activités + avatars parfaitement ronds */
+/* Bacté-Pote : seule la bactérie bouge, pas son bouton ni la bulle */
 .bacte-avatar{
  width:92px!important;height:92px!important;min-width:92px!important;
  border-radius:50%!important;overflow:hidden!important;
@@ -345,21 +345,22 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
  border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
 }
 body.bacte-activity-mode #bacteCompanion .bacte-companion-button{
- animation:bacteGentleBob 4.5s ease-in-out infinite!important;
- will-change:transform;
+ animation:none!important;transform:none!important;
 }
 body.bacte-activity-mode #bacteCompanion .bacte-mini-germ{
- animation:none!important;
+ animation:bacteGermGentleBob 4.5s ease-in-out infinite!important;
+ transform-origin:50% 70%;
+ will-change:transform;
 }
-@keyframes bacteGentleBob{
+@keyframes bacteGermGentleBob{
  0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-3px)}
+ 50%{transform:translateY(-4px)}
 }
 @media(max-width:650px){
  .bacte-avatar{width:68px!important;height:68px!important;min-width:68px!important}
 }
 @media(prefers-reduced-motion:reduce){
- body.bacte-activity-mode #bacteCompanion .bacte-companion-button{animation:none!important}
+ body.bacte-activity-mode #bacteCompanion .bacte-mini-germ{animation:none!important}
 }</style>
 </head>
 <body>
