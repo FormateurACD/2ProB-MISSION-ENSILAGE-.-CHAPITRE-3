@@ -147,7 +147,7 @@ button.secondary{box-shadow:none}
 </style>
 
 
-<style>.access-note{margin:18px 0;padding:14px 16px;border:1px dashed #9aaf8f;border-radius:12px;background:#f2f7ed;color:#31543a}.access-note button{margin-top:8px}</style>
+<style>.access-note{display:none;margin:18px 0;padding:14px 16px;border:1px dashed #9aaf8f;border-radius:12px;background:#f2f7ed;color:#31543a}.access-note button{margin-top:8px}</style>
 <style>
 /* Fenêtres intégrées au thème de la mission */
 .dialog-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#10251dcc;backdrop-filter:blur(5px)}
@@ -401,6 +401,8 @@ async function profAccess(){
  if(entered===null)return;
  if(entered!==professorPassword){showSiteInfo('Accès refusé','Le code professeur saisi est incorrect.','');return}
  names.forEach((n,i)=>openedTabs.add(i));
+ document.body.classList.add('prof-mode');
+ document.querySelectorAll('.access-note').forEach(note=>note.style.display='block');
  showSiteInfo('Tous les cadenas sont ouverts','Accès professeur validé : les 10 onglets sont maintenant accessibles sans saisir leurs mots de passe.','🔓 10 / 10 onglets débloqués');
 }
 function addNextPasswordButtons(){
