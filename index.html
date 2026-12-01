@@ -209,6 +209,57 @@ footer{border-top:1px solid #dce4d7;margin-top:24px}
 @media(max-width:700px){header{padding:15px 14px}.top{gap:12px}.stats{gap:7px}.stats .pill{padding:6px 9px;font-size:.8rem}nav{padding:9px 10px;gap:7px}nav button{padding:9px 12px;font-size:.85rem}main{margin:22px auto}.panel>h2{font-size:1.5rem}.hero{border-radius:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.active{animation:none}.card:hover,button:hover,.btn:hover{transform:none}}
 </style>
+
+<style>
+/* Seconde passe graphique : identité visuelle plus immersive et finition des ateliers */
+:root{--shadow-soft:0 12px 30px rgba(31,67,43,.09);--shadow-hover:0 18px 38px rgba(31,67,43,.14);--radius-xl:24px}
+body{background-color:#f3f5ed;background-image:radial-gradient(ellipse at 8% 18%,rgba(215,231,205,.36),transparent 30%),radial-gradient(ellipse at 92% 38%,rgba(245,224,167,.22),transparent 28%),linear-gradient(180deg,#eef3e9 0,#f8f7f1 520px,#f2f5ed 100%);background-attachment:fixed}
+header{isolation:isolate;overflow:hidden}
+header:after{content:"";position:absolute;z-index:-1;right:-65px;top:-145px;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.top{position:relative;z-index:1}
+.brand{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #ffffff2c;border-radius:99px;background:#ffffff12}
+.brand:before{content:"";width:7px;height:7px;border-radius:50%;background:#f1ca68;box-shadow:0 0 0 4px #f1ca6826}
+.title{max-width:850px;text-wrap:pretty}
+.stats .pill{box-shadow:inset 0 1px #ffffff18}
+#sound,.stats .gold{white-space:nowrap}
+nav{isolation:isolate}
+nav:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#fff;pointer-events:none}
+nav button{flex:0 0 auto;min-height:43px}
+main{position:relative}
+.panel>h2{display:flex;align-items:center;gap:12px;min-height:54px}
+.panel>h2:before{content:"";display:block;flex:0 0 7px;height:34px;border-radius:9px;background:linear-gradient(180deg,#79a85e,#e8bd54);box-shadow:0 2px 6px #557e4630}
+.panel>h2:after{left:19px;width:48px}
+.card,.detail-card,.question,.case-option,.lab-result{box-shadow:var(--shadow-soft);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.detail-card:hover,.question:hover,.case-option:hover{border-color:#cbdcc2;box-shadow:var(--shadow-hover)}
+.grid{align-items:stretch}
+.grid>.card,.grid>.phase{height:100%}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:270px;border:1px solid #d1dfc9;box-shadow:0 18px 42px #29482b17}
+.hero:after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-150px;width:360px;height:360px;border:1px solid #789c632b;border-radius:50%;box-shadow:0 0 0 24px #789c6310,0 0 0 52px #789c630a}
+.hero>div{position:relative;z-index:1}
+.hero h2{font-size:clamp(1.8rem,4vw,2.7rem);max-width:680px;letter-spacing:-.04em;line-height:1.04}
+.hero p{max-width:680px;font-size:1.04rem;line-height:1.7}
+.hero-art{filter:drop-shadow(0 13px 10px #27452d38)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:99px;background:#ffffffa8;border:1px solid #d4dfca;color:#4e7144;font-size:.72rem}
+.callout{border:1px solid #eddfa9;border-left:4px solid #e6b947;box-shadow:0 5px 15px #8e72200c}
+.badge{box-shadow:inset 0 1px #ffffff90}
+.phase{overflow:hidden;position:relative;border-top:0;border:1px solid #dce5d6;border-radius:17px;box-shadow:var(--shadow-soft)}
+.phase:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#6e9a55,#edc45e)}
+.phase .num{display:inline-block;background:#edf4e8;border-radius:12px;padding:2px 10px;margin-bottom:8px}
+.scene{border:4px solid #fff;box-shadow:0 16px 38px #243e2a20}
+.scene-caption{padding:7px 10px;border-radius:10px;background:#f4f7ef}
+.detail-card{box-shadow:inset 4px 0 #83a96b,var(--shadow-soft)}
+.detail-card.found{box-shadow:inset 4px 0 #5c9852,0 12px 28px #477d3b20}
+.question{padding:17px;border-radius:16px}
+.question label{border-radius:9px;transition:background .16s,padding .16s}
+.question label:hover{background:#f1f6ed;padding-left:10px}
+.track,.phase-meter{box-shadow:inset 0 1px 3px #29442d12}
+table{overflow:hidden;border-radius:12px;background:#fffefa}th{font-size:.9rem;letter-spacing:.015em}td{line-height:1.5}
+footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-radius:20px 20px 0 0}
+.dialog-card{box-shadow:0 28px 90px #071b1090}
+@media(max-width:700px){body{background-attachment:scroll}.brand{font-size:.65rem}.title{font-size:1.35rem}.hero{min-height:0}.hero h2{font-size:1.8rem}.panel>h2{align-items:flex-start;font-size:1.4rem;gap:9px}.panel>h2:before{height:28px;margin-top:3px}.card{border-radius:15px}.scene{border-width:2px}table{display:block;overflow-x:auto;white-space:normal}}
+@media(hover:none){.card:hover,.detail-card:hover,.question:hover,.case-option:hover{transform:none;box-shadow:var(--shadow-soft)}}
+@media(prefers-reduced-motion:reduce){.card,.detail-card,.question,.case-option,.question label{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button><button class="gold" type="button" onclick="profAccess()">🔑 Espace prof</button></div></div><div class="progress"><i id="bar"></i></div></header>
