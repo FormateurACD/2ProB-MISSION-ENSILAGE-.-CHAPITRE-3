@@ -346,11 +346,11 @@ const names=['Briefing','Découverte du silo','Les 4 phases','Analyse documentai
 let unlocked=0,done=new Set(),xp=0,seconds=3000,sound=false;
 const tabs=document.getElementById('tabs');
 names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.id='tab'+i;b.onclick=()=>go(i);tabs.appendChild(b)});
-const tabPasswords=['DEPART1','SILO2','PHASE3','DOC4','JEU5','LABO6','BUTY7','QUAL8','QUIZ9','FINAL10'];
+const tabPasswords=[null,'SILO2','PHASE3','DOC4','JEU5','LABO6','BUTY7','QUAL8','QUIZ9','FINAL10'];
 const professorPassword='PROF2026';
 const openedTabs=new Set();
 function go(i){
- if(!openedTabs.has(i)){
+ if(i!==0&&!openedTabs.has(i)){
   const entered=prompt('Mot de passe pour l’onglet '+(i+1)+' — '+names[i]+' :');
   if(entered===null)return;
   if(entered!==tabPasswords[i]){alert('Mot de passe incorrect.');return}
@@ -365,7 +365,7 @@ function profAccess(){
  const entered=prompt('Mot de passe professeur :');
  if(entered===null)return;
  if(entered!==professorPassword){alert('Mot de passe professeur incorrect.');return}
- alert('ESPACE PROF\nMot de passe professeur : '+professorPassword+'\n\n'+names.map((n,i)=>'Onglet '+(i+1)+' — '+n+' : '+tabPasswords[i]).join('\n'));
+ alert('ESPACE PROF\nMot de passe professeur : '+professorPassword+'\n\n'+names.map((n,i)=>'Onglet '+(i+1)+' — '+n+' : '+(tabPasswords[i]||'Aucun mot de passe')).join('\n'));
 }
 function addNextPasswordButtons(){
  document.querySelectorAll('.panel').forEach((panel,i)=>{
