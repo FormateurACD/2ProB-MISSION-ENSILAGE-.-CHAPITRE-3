@@ -166,6 +166,49 @@ button.secondary{box-shadow:none}
 <script>
 (()=>{const h=document.querySelector('header');if(!h)return;const setHeaderHeight=()=>document.documentElement.style.setProperty('--header-height',h.getBoundingClientRect().height+'px');setHeaderHeight();if('ResizeObserver'in window)new ResizeObserver(setHeaderHeight).observe(h);window.addEventListener('resize',setHeaderHeight,{passive:true});})();
 </script>
+
+<style>
+/* Finition générale : interface pédagogique plus nette et cohérente */
+:root{--green:#204a35;--leaf:#6f9c55;--cream:#f3f5ed;--paper:#fffefa;--gold:#edc45e;--line:#dce4d7;--muted:#657568}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height,112px) + 72px)}
+body{background:linear-gradient(180deg,#edf2e8 0,#f7f6ef 340px,#f3f5ed 100%);letter-spacing:.005em}
+header{background:linear-gradient(112deg,#173b2b 0%,#24583b 58%,#527b45 100%);border-bottom:3px solid #e8bf57;box-shadow:0 8px 24px #193b2b26}
+.brand{font-size:.72rem;letter-spacing:.16em;font-weight:800;opacity:.92}
+.title{max-width:780px;line-height:1.08;text-wrap:balance}
+.stats{gap:9px}.pill{backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.progress{height:9px;border:1px solid #ffffff25}.progress>i{background:linear-gradient(90deg,#f0c85e,#ffe39a);border-radius:99px}
+nav{gap:9px;padding-top:11px;padding-bottom:11px;background:#f4f5edee;border-bottom:1px solid #dce4d7;box-shadow:0 8px 22px #263e2b12;scrollbar-width:thin;scrollbar-color:#a8b99d transparent}
+nav button{padding:10px 15px;border-radius:12px;background:#fffefa;color:#36513e;border-color:#d6dfd1;font-size:.92rem;box-shadow:0 2px 0 #dce4d7;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+nav button.active{background:linear-gradient(135deg,#214d38,#326847);border-color:#214d38;box-shadow:0 3px 0 #d7b24d;color:#fff}
+main{max-width:1240px;margin:32px auto;padding-left:clamp(14px,3vw,30px);padding-right:clamp(14px,3vw,30px)}
+.panel.active{animation:panelIn .32s ease-out}
+.panel>h2{font-size:clamp(1.55rem,2.5vw,2.05rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid #dce4d7;position:relative}
+.panel>h2:after{content:"";position:absolute;left:0;bottom:-1px;width:66px;height:3px;border-radius:9px;background:linear-gradient(90deg,#6f9c55,#edc45e)}
+h3{letter-spacing:-.012em}
+.card,.detail-card{border-radius:18px;background:linear-gradient(145deg,#fffefa,#fbfcf7);border-color:#e0e7dc;box-shadow:0 7px 22px #2c49300c}
+.card{padding:clamp(16px,2.3vw,23px);margin:16px 0}
+.card:hover{transform:translateY(-1px)}
+.hero{border-radius:24px;border-color:#d4e0ce;background:linear-gradient(120deg,#e4efdf 0%,#f9f4df 100%);box-shadow:0 15px 34px #2e4a3014;overflow:hidden}
+.hero .callout{border-left-width:4px;border-radius:5px 13px 13px 5px}
+button,.btn{border-radius:12px;font-weight:750;letter-spacing:.005em;box-shadow:0 3px 0 #173625;transition:transform .16s,filter .16s,box-shadow .16s}
+button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 #173625}
+button.secondary{background:#edf3e8;border-color:#d5e1ce;color:#31583c;box-shadow:0 2px 0 #d5e1ce}
+button.gold{background:linear-gradient(135deg,#f1cb69,#e1b34a);color:#342b16;box-shadow:0 3px 0 #a9802e}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e7bd53;outline-offset:3px}
+input:not([type=radio]):not([type=checkbox]),select,textarea{border:1px solid #cbd8c5;border-radius:11px;background:#fffefa;padding:11px 13px;color:var(--ink);font:inherit;transition:border-color .18s,box-shadow .18s}
+input:not([type=radio]):not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:#78a361;box-shadow:0 0 0 4px #78a36120}
+.question,.case-option{border-radius:14px;border-color:#e0e7dc;box-shadow:0 3px 12px #29442d08}
+.question label,.case-option label{line-height:1.45}
+.badge,.clue{border:1px solid #e8dba9}
+.feedback{border-radius:10px}
+.scene{border-radius:20px;box-shadow:0 12px 28px #263e2b18}
+.detail-card{border-radius:17px}
+.time-node{border-radius:14px}
+footer{border-top:1px solid #dce4d7;margin-top:24px}
+@media(max-width:700px){header{padding:15px 14px}.top{gap:12px}.stats{gap:7px}.stats .pill{padding:6px 9px;font-size:.8rem}nav{padding:9px 10px;gap:7px}nav button{padding:9px 12px;font-size:.85rem}main{margin:22px auto}.panel>h2{font-size:1.5rem}.hero{border-radius:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.active{animation:none}.card:hover,button:hover,.btn:hover{transform:none}}
+</style>
 </head>
 <body>
 <header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button><button class="gold" type="button" onclick="profAccess()">🔑 Espace prof</button></div></div><div class="progress"><i id="bar"></i></div></header>
