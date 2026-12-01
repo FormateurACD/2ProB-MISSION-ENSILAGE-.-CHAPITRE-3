@@ -93,6 +93,26 @@ nav button.active{box-shadow:0 4px 0 #d9b24c}
 @keyframes tractorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 .scene{background:#c9e2e8;box-shadow:0 15px 32px #263e2b20;border:3px solid #fff}
 .scene svg{filter:saturate(1.05)}
+/* Animation de terrain : lente, discrète et cohérente avec la scène */
+.scene-sun{transform-box:fill-box;transform-origin:center;animation:sunBreathe 5s ease-in-out infinite}
+.scene-cloud{animation:cloudDrift 32s ease-in-out infinite alternate;will-change:transform}
+.scene-cloud--second{animation-duration:42s;animation-direction:alternate-reverse}
+.tractor-wheel{transform-box:fill-box;transform-origin:center;animation:wheelIdle 8s linear infinite}
+.tractor-wheel--small{animation-duration:7s}
+.scene-hot circle.hot-ring{animation:hotspotGlow 3.2s ease-in-out infinite}
+.scene-hot:nth-of-type(2) circle.hot-ring{animation-delay:.45s}
+.scene-hot:nth-of-type(3) circle.hot-ring{animation-delay:.9s}
+.scene-hot:nth-of-type(4) circle.hot-ring{animation-delay:1.35s}
+.scene-hot:nth-of-type(5) circle.hot-ring{animation-delay:1.8s}
+.scene-hot:nth-of-type(6) circle.hot-ring{animation-delay:2.25s}
+.scene-hot:nth-of-type(7) circle.hot-ring{animation-delay:2.7s}
+@keyframes sunBreathe{0%,100%{opacity:.9;filter:drop-shadow(0 0 2px #ffd978)}50%{opacity:1;filter:drop-shadow(0 0 13px #ffd978)}}
+@keyframes cloudDrift{from{transform:translateX(-12px)}to{transform:translateX(20px)}}
+@keyframes wheelIdle{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes hotspotGlow{0%,100%{stroke-width:3;opacity:.95}50%{stroke-width:5;opacity:.72}}
+.scene-hot:hover circle.hot-ring{animation:none;filter:drop-shadow(0 0 8px #ffd65a)}
+.scene-hot:focus-visible{outline:none;filter:drop-shadow(0 0 8px #ffd65a)}
+@media(prefers-reduced-motion:reduce){.scene-sun,.scene-cloud,.tractor-wheel,.scene-hot circle.hot-ring{animation:none!important}}
 .scene-hot{transform-box:fill-box;transform-origin:center;transition:filter .2s,transform .2s}
 .scene-hot:hover{transform:scale(1.045);filter:drop-shadow(0 0 9px #ffd65a)}
 .scene-hot circle.hot-ring{animation:ringPulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -145,7 +165,9 @@ button.secondary{box-shadow:none}
  <filter id="softShadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".22"/></filter>
 </defs>
 <rect width="960" height="500" fill="url(#farmSky)"/>
-<circle cx="835" cy="72" r="36" fill="#ffda75"/>
+<circle class="scene-sun" cx="835" cy="72" r="36" fill="#ffda75"/>
+<g class="scene-cloud" fill="#fff" opacity=".82"><path d="M470 105c-2-15 10-27 25-27 8-20 38-22 49-3 17-5 34 8 33 25 14 2 21 18 12 29H485c-13-2-20-12-15-24Z"/></g>
+<g class="scene-cloud scene-cloud--second" fill="#fff" opacity=".68"><path d="M110 105c-2-12 8-21 20-21 7-16 30-17 39-2 13-4 27 6 26 19 11 2 16 14 9 22H122c-10-1-16-9-12-18Z"/></g>
 <path d="M0 300 Q160 240 330 292 T690 275 T960 285V500H0Z" fill="#8bb36d"/>
 <path d="M0 385 Q180 345 360 382 T720 370 T960 380V500H0Z" fill="#638d4f"/>
 <!-- haies et arbres -->
@@ -166,7 +188,7 @@ button.secondary{box-shadow:none}
  <path d="M76 12V-28Q78 -38 92 -38H126L146 12Z" fill="#e2b12f" stroke="#6b5525" stroke-width="5"/>
  <path d="M92 -29H122L135 5H92Z" fill="#a9d9e8" stroke="#566f67" stroke-width="3"/>
  <rect x="15" y="-2" width="48" height="20" fill="#d99d25"/>
- <circle cx="37" cy="70" r="28" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/><circle cx="135" cy="70" r="23" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/>
+ <circle class="tractor-wheel" cx="37" cy="70" r="28" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/><circle class="tractor-wheel tractor-wheel--small" cx="135" cy="70" r="23" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/>
  <path d="M0 55H-22V30H8" fill="none" stroke="#5b6b57" stroke-width="8"/>
 </g>
 <!-- vraie sonde pH stylisée -->
