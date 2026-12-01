@@ -790,40 +790,57 @@ function exportFinalReportPdf(){
 </style>
 
 <style>\n
-/* Correctifs Bacté-Pote : cercle réel et animation pendant les activités */
-.bacte-intro-character{
+
+/* FIX FINAL : découpe circulaire des trois affichages et mouvement du compagnon */
+.bacte-avatar{
+  width:92px!important;height:92px!important;
   border-radius:50%!important;
   overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  background-color:#b8df9b!important;
+  background-image:url("bacte-pote.jpg.avif")!important;
+  background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
+  box-shadow:inset 0 0 0 4px #ffffffaa!important;
+}
+.bacte-intro-character{
+  width:min(100%,520px)!important;
+  aspect-ratio:1/1!important;
+  border:4px solid white!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
   background:radial-gradient(circle at 35% 30%,#f7ffe8 0,#b8df9b 78%,#78b45d 100%)!important;
-  clip-path:circle(50% at 50% 50%);
+  box-shadow:0 12px 30px #244b3630!important;
 }
 .bacte-big-germ{
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  border-radius:50%!important;
-  clip-path:circle(50% at 50% 50%);
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
   mix-blend-mode:multiply!important;
   animation:bacteBob 2.4s ease-in-out infinite!important;
 }
 .bacte-companion-button{
-  width:112px!important;
-  height:112px!important;
-  border-radius:50%!important;
+  width:112px!important;height:112px!important;
+  border:3px solid white!important;border-radius:50%!important;
   overflow:hidden!important;
+  clip-path:circle(50% at 50% 50%)!important;
   background:radial-gradient(circle at 35% 30%,#f7ffe8 0,#b8df9b 78%,#78b45d 100%)!important;
-  box-shadow:inset 0 0 0 3px #ffffffaa!important;
+  box-shadow:0 5px 16px #173b2b40!important;
+  animation:bacteCompanionBob 2.4s ease-in-out infinite!important;
+  transform-origin:center!important;
 }
 .bacte-mini-germ{
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  border-radius:50%!important;
-  clip-path:circle(50% at 50% 50%);
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
   mix-blend-mode:multiply!important;
-  animation:bacteBob 2.4s ease-in-out infinite!important;
+}
+@keyframes bacteCompanionBob{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-9px) rotate(4deg)}
 }
 @media(max-width:650px){
+ .bacte-avatar{width:68px!important;height:68px!important}
  .bacte-companion-button{width:84px!important;height:84px!important}
 }
 
