@@ -147,9 +147,9 @@ button.secondary{box-shadow:none}
 </style>
 
 
-</head>
+<style>.access-note{margin:18px 0;padding:14px 16px;border:1px dashed #9aaf8f;border-radius:12px;background:#f2f7ed;color:#31543a}.access-note button{margin-top:8px}</style></head>
 <body>
-<header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button></div></div><div class="progress"><i id="bar"></i></div></header>
+<header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button><button class="gold" type="button" onclick="profAccess()">🔑 Espace prof</button></div></div><div class="progress"><i id="bar"></i></div></header>
 <nav id="tabs"></nav>
 <main>
 <section class="panel active" id="p0"><div class="hero"><div><div class="eyebrow">Dossier urgent • Exploitation du Val Vert</div><h2>Le stock de fourrage est menacé !</h2><p>Le responsable de l'exploitation a détecté une odeur anormale dans le silo. Le pH est trop élevé et une partie du fourrage chauffe. Tu es chargé(e) de mener l'enquête, de comprendre les fermentations et de proposer un plan de sauvetage.</p><div class="callout"><b>Ta mission :</b> examiner le silo, reconstituer les étapes de l'ensilage, diagnostiquer les défauts de conservation et protéger la valeur alimentaire du fourrage.</div><button onclick="complete(0);go(1)">Commencer la mission →</button></div><div class="hero-art">🌾🚜🏚️</div></div><div class="grid"><div class="card"><h3>🎯 Objectifs</h3><ul><li>Expliquer les 4 phases de l'ensilage.</li><li>Comprendre le rôle des coliformes et bactéries lactiques.</li><li>Relier oxygène, pH et conservation.</li><li>Identifier les causes et effets d'une fermentation butyrique.</li><li>Relier pratiques agricoles et qualité alimentaire.</li></ul></div><div class="card"><h3>📋 Brief de travail</h3><p>Durée indicative : <b>50 minutes</b>.</p><p>Explore les 9 ateliers, gagne de l'expérience et termine par un diagnostic argumenté.</p><p class="small">Tes résultats sont enregistrés dans le navigateur de cet appareil.</p></div></div></section>
@@ -346,8 +346,41 @@ const names=['Briefing','Découverte du silo','Les 4 phases','Analyse documentai
 let unlocked=0,done=new Set(),xp=0,seconds=3000,sound=false;
 const tabs=document.getElementById('tabs');
 names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.id='tab'+i;b.onclick=()=>go(i);tabs.appendChild(b)});
-function go(i){if(i>unlocked)return;document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p'+i).classList.add('active');document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));window.scrollTo({top:0,behavior:'smooth'})}
-function update(){document.querySelectorAll('nav button').forEach((b,i)=>b.disabled=i>unlocked);document.getElementById('xp').textContent=xp;document.getElementById('rank').textContent=xp>=100?'Expert Ensilage':xp>=55?'Technicien·ne':xp>=25?'Observateur·rice':'Apprenti';document.getElementById('bar').style.width=(done.size/9*100)+'%';localStorage.setItem('missionEnsilage',JSON.stringify({unlocked,done:[...done],xp}))}
+const tabPasswords=['DEPART1','SILO2','PHASE3','DOC4','JEU5','LABO6','BUTY7','QUAL8','QUIZ9','FINAL10'];
+const professorPassword='PROF2026';
+const openedTabs=new Set();
+function go(i){
+ if(!openedTabs.has(i)){
+  const entered=prompt('Mot de passe pour l’onglet '+(i+1)+' — '+names[i]+' :');
+  if(entered===null)return;
+  if(entered!==tabPasswords[i]){alert('Mot de passe incorrect.');return}
+  openedTabs.add(i);
+ }
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+i).classList.add('active');
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function profAccess(){
+ const entered=prompt('Mot de passe professeur :');
+ if(entered===null)return;
+ if(entered!==professorPassword){alert('Mot de passe professeur incorrect.');return}
+ alert('ESPACE PROF\nMot de passe professeur : '+professorPassword+'\n\n'+names.map((n,i)=>'Onglet '+(i+1)+' — '+n+' : '+tabPasswords[i]).join('\n'));
+}
+function addNextPasswordButtons(){
+ document.querySelectorAll('.panel').forEach((panel,i)=>{
+  if(panel.querySelector('.access-note'))return;
+  const note=document.createElement('div');note.className='access-note';
+  if(i<names.length-1){
+   note.innerHTML='<b>🔐 Accès à l’atelier suivant</b><br>Le mot de passe du prochain onglet est disponible ici.';
+   const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Afficher le mot de passe de l’onglet '+(i+2);
+   b.onclick=()=>alert('Mot de passe de l’onglet '+(i+2)+' — '+names[i+1]+' : '+tabPasswords[i+1]);
+   note.appendChild(document.createElement('br'));note.appendChild(b);
+  }else{note.innerHTML='<b>🔐 Fin des ateliers</b><br>Tu as atteint le dernier onglet.'}
+  panel.appendChild(note);
+ });
+}
+function update(){document.querySelectorAll('nav button').forEach(b=>b.disabled=false);document.getElementById('xp').textContent=xp;document.getElementById('rank').textContent=xp>=100?'Expert Ensilage':xp>=55?'Technicien·ne':xp>=25?'Observateur·rice':'Apprenti';document.getElementById('bar').style.width=(done.size/9*100)+'%';localStorage.setItem('missionEnsilage',JSON.stringify({unlocked,done:[...done],xp}))}
 function complete(i){if(!done.has(i)){done.add(i);xp+=10;unlocked=Math.max(unlocked,Math.min(9,i+1));update()} }
 function fact(k){let data={bache:['🟦 Bâche de couverture','Une bâche bien plaquée et lestée limite les entrées d’air. Un défaut d’étanchéité peut provoquer échauffement et pertes.'],tracteur:['🚜 Récolte et chantier','Récolter au bon stade et limiter le délai avant la mise en silo. Un chantier rapide réduit les pertes et facilite une bonne conservation.'],bache:['🟦 Bâche étanche','La bâche limite l’entrée d’oxygène. Elle doit être posée rapidement, bien plaquée et maintenue pour éviter les infiltrations d’air et d’eau.'],tas:['🌾 Masse de fourrage','Les sucres solubles du fourrage servent de substrat aux microorganismes qui réalisent les fermentations.'],tassement:['🚜 Tassement','Le tassement chasse l’air emprisonné. Il favorise le passage vers un milieu anaérobie et limite l’échauffement.'],ph:['🧪 Sonde pH','Le pH doit rapidement descendre sous le repère de 4,5 pour assurer une bonne conservation dans le contexte présenté.'],attention:['⚠️ Point de vigilance','La terre peut apporter des spores de bactéries butyriques. Éviter de souiller le fourrage lors de la récolte et du chargement.']};document.getElementById('factbox').innerHTML='<h3>'+data[k][0]+'</h3><p>'+data[k][1]+'</p>'}
 const phases={1:['Acidification','Au début, les microorganismes présents utilisent les sucres et produisent des acides. L’oxygène résiduel est consommé. Les coliformes sont des bactéries aérobies facultatives : elles peuvent se développer avec ou sans oxygène.','Pourquoi le pH commence-t-il à baisser ?','Parce que des acides sont produits.'],2:['Fermentation lactique','Quand les conditions deviennent anaérobies, les bactéries lactiques se développent et transforment les sucres en acide lactique. Cette production fait baisser le pH.','Quel est le principal acide recherché ?','L’acide lactique.'],3:['Stabilisation','Quand le pH est suffisamment bas, l’activité de nombreux microorganismes est fortement freinée. Le silo reste stable tant qu’il demeure fermé et sans entrée d’air.','Quelle condition permet de maintenir cette stabilité ?','Maintenir l’étanchéité et éviter l’entrée d’oxygène.'],4:['Fermentations indésirables','Si l’acidification est insuffisante, si le fourrage est contaminé ou si les conditions sont défavorables, des fermentations indésirables peuvent se développer, notamment la fermentation butyrique.','Cite un facteur qui favorise le risque butyrique.','Par exemple : présence de terre, fourrage trop humide et acidification insuffisante.']};
@@ -393,6 +426,9 @@ function submitFastQuiz(timeout=false){
  complete(8);playTone(score>=7?900:500,.2);
 }
 buildFastQuiz();
+addNextPasswordButtons();
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+go(0);
 document.getElementById('tab8').addEventListener('click',buildFastQuiz);
 document.getElementById('sound').onclick=function(){sound=!sound;this.textContent=sound?'🔊 Sons activés':'🔇 Sons désactivés';this.setAttribute('aria-pressed',sound)};
 setInterval(()=>{if(seconds>0){seconds--;clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}},1000);
