@@ -324,6 +324,29 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
  }
 }
 </style>
+<style>
+
+/* Bacté-Pote : animation réellement appliquée à la mascotte pendant la mission */
+body.bacte-activity-mode #bacteCompanion .bacte-companion-button{
+  animation:bacteMissionBounce 1.8s ease-in-out infinite!important;
+  will-change:transform;
+}
+body.bacte-activity-mode #bacteCompanion .bacte-mini-germ{
+  animation:bacteMissionWiggle 1.8s ease-in-out infinite!important;
+  transform-origin:50% 70%;
+}
+@keyframes bacteMissionBounce{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  25%{transform:translateY(-10px) rotate(-5deg) scale(1.03)}
+  50%{transform:translateY(0) rotate(0deg) scale(1)}
+  75%{transform:translateY(-5px) rotate(5deg) scale(1.02)}
+}
+@keyframes bacteMissionWiggle{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-7deg)}
+  75%{transform:rotate(7deg)}
+}
+</style>
 </head>
 <body>
 
@@ -890,7 +913,7 @@ function validateFinal(){let a=finalcause.value.toLowerCase(),b=finalcons.value.
  let stage=0,anecdoteIndex=0;
  function show(kind){const item=lines[stage]||lines[0];if(kind==='hint'){bubbleTitle.textContent='💡 '+item[0]+' • Indice';bubbleText.textContent=hints[stage]||hints[0]}else if(kind==='fact'){bubbleTitle.textContent='🌟 Le savais-tu ?';bubbleText.textContent=anecdotes[anecdoteIndex%anecdotes.length];anecdoteIndex++}else{bubbleTitle.textContent=item[0];bubbleText.textContent=item[1]}}
  function refreshStage(){const active=document.querySelector('.panel.active');if(active){const n=Number((active.id||'p0').replace('p',''));stage=Number.isFinite(n)?Math.max(0,Math.min(9,n)):0;}show('line')}
- function launchMission(){if(intro.classList.contains('bacte-burst'))return;intro.classList.add('bacte-burst');setTimeout(()=>{intro.remove();if(typeof go==='function')go(0);refreshStage();},650)}
+ function launchMission(){if(intro.classList.contains('bacte-burst'))return;document.body.classList.add('bacte-activity-mode');intro.classList.add('bacte-burst');setTimeout(()=>{intro.remove();if(typeof go==='function')go(0);refreshStage();},650)}
  launch.addEventListener('click',launchMission);
  document.getElementById('bacteCompanionToggle').addEventListener('click',()=>{companion.classList.toggle('open');if(companion.classList.contains('open'))refreshStage()});
  document.getElementById('bacteHint').addEventListener('click',()=>show('hint'));
