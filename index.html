@@ -758,28 +758,33 @@ function exportFinalReportPdf(){
   box-shadow:none!important;
 }
 
-/* Bacté-Pote : affichage sans cadre carré ni pastille */
+/* Bacté-Pote : fond vert circulaire */
 .bacte-avatar{
-  background:transparent url("bacte-pote.jpg.avif") center/contain no-repeat!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  mix-blend-mode:multiply;
+  background:#dcebd4 url("bacte-pote.jpg.avif") center/contain no-repeat!important;
+  border-radius:50%!important;
+  box-shadow:inset 0 0 0 4px #ffffffaa!important;
+  mix-blend-mode:normal;
 }
 .bacte-intro-character{
-  overflow:visible!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+  overflow:hidden!important;
+  border:4px solid #fff!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#f7ffe8,#b8df9b 78%,#78b45d)!important;
+  box-shadow:0 12px 30px #244b3630!important;
 }
 .bacte-big-germ{
   object-fit:contain!important;
   mix-blend-mode:multiply!important;
   filter:drop-shadow(0 12px 10px #315d3b25);
 }
+.bacte-companion-button{
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#f7ffe8,#b8df9b 78%,#78b45d)!important;
+  box-shadow:inset 0 0 0 3px #ffffffaa!important;
+}
 .bacte-mini-germ{
   object-fit:contain!important;
-  border-radius:0!important;
+  border-radius:50%!important;
   mix-blend-mode:multiply!important;
 }
 </style>
