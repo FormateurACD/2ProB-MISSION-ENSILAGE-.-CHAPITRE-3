@@ -326,27 +326,41 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 </style>
 <style>
 
-/* Bacté-Pote : animation réellement appliquée à la mascotte pendant la mission */
+/* Bacté-Pote : mouvement discret pendant les activités + avatars parfaitement ronds */
+.bacte-avatar{
+ width:92px!important;height:92px!important;min-width:92px!important;
+ border-radius:50%!important;overflow:hidden!important;
+ clip-path:circle(50% at 50% 50%)!important;
+ background-color:#dcebd4!important;
+ background-image:url("bacte-pote.jpg.avif")!important;
+ background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
+}
+.bacte-intro-character{
+ width:min(100%,520px)!important;height:auto!important;aspect-ratio:1/1!important;
+ border-radius:50%!important;overflow:hidden!important;
+ clip-path:circle(50% at 50% 50%)!important;
+}
+.bacte-big-germ{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;
+}
 body.bacte-activity-mode #bacteCompanion .bacte-companion-button{
-  animation:bacteMissionBounce 1.8s ease-in-out infinite!important;
-  will-change:transform;
+ animation:bacteGentleBob 4.5s ease-in-out infinite!important;
+ will-change:transform;
 }
 body.bacte-activity-mode #bacteCompanion .bacte-mini-germ{
-  animation:bacteMissionWiggle 1.8s ease-in-out infinite!important;
-  transform-origin:50% 70%;
+ animation:none!important;
 }
-@keyframes bacteMissionBounce{
-  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
-  25%{transform:translateY(-10px) rotate(-5deg) scale(1.03)}
-  50%{transform:translateY(0) rotate(0deg) scale(1)}
-  75%{transform:translateY(-5px) rotate(5deg) scale(1.02)}
+@keyframes bacteGentleBob{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-3px)}
 }
-@keyframes bacteMissionWiggle{
-  0%,100%{transform:rotate(0deg)}
-  25%{transform:rotate(-7deg)}
-  75%{transform:rotate(7deg)}
+@media(max-width:650px){
+ .bacte-avatar{width:68px!important;height:68px!important;min-width:68px!important}
 }
-</style>
+@media(prefers-reduced-motion:reduce){
+ body.bacte-activity-mode #bacteCompanion .bacte-companion-button{animation:none!important}
+}</style>
 </head>
 <body>
 
