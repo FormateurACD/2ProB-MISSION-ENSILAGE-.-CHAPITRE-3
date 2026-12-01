@@ -301,7 +301,6 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
   <div class="bacte-intro-copy"><h1 id="bacteIntroTitle">Degemer mat l’apprenti !</h1><h2>Moi, c’est <strong>Bacté-Pote</strong>, ta bonne bactérie lactique préférée ! 🦠☔</h2>
    <p>Ici, à l’exploitation de <strong>Ker-Vert</strong>, on connaît la musique : entre deux averses de crachin breton, il faut aller vite pour rentrer l’herbe ou le maïs et fermer le silo ! Mon job, c’est de transformer les sucres en bon acide lactique pour garder le fourrage au frais.</p>
    <p>Mais là, c’est la tempête sous la bâche : le silo chauffe, le pH grimpe et mes pires ennemis les <i>Clostridium</i> menacent le stock des vaches ! Enfile tes bottes en caoutchouc et viens m’aider à mener l’enquête. On a <strong>50 minutes</strong> pour sauver la récolte !</p>
-   <button type="button" class="bacte-start" id="bacteStart"></button><small>La mascotte fait son entrée… clique dessus pour lancer la mission.</small>
   </div>
  </div>
 </div>
@@ -702,7 +701,7 @@ function validateFinal(){let a=finalcause.value.toLowerCase(),b=finalcons.value.
 </script>
 <script>
 (()=>{
- const intro=document.getElementById('bacteIntro'),launch=document.getElementById('bacteIntroGo'),start=document.getElementById('bacteStart');
+ const intro=document.getElementById('bacteIntro'),launch=document.getElementById('bacteIntroGo');
  const companion=document.getElementById('bacteCompanion'),bubbleTitle=document.getElementById('bacteBubbleTitle'),bubbleText=document.getElementById('bacteBubbleText');
  const lines=[
  ['Bacté-Pote • Briefing','Bienvenue à Ker-Vert ! On va sauver ce stock ensemble.'],
@@ -737,7 +736,7 @@ function validateFinal(){let a=finalcause.value.toLowerCase(),b=finalcons.value.
  function show(kind){const item=lines[stage]||lines[0];if(kind==='hint'){bubbleTitle.textContent='💡 '+item[0]+' • Indice';bubbleText.textContent=hints[stage]||hints[0]}else if(kind==='fact'){bubbleTitle.textContent='🌟 Le savais-tu ?';bubbleText.textContent=anecdotes[anecdoteIndex%anecdotes.length];anecdoteIndex++}else{bubbleTitle.textContent=item[0];bubbleText.textContent=item[1]}}
  function refreshStage(){const active=document.querySelector('.panel.active');if(active){const n=Number((active.id||'p0').replace('p',''));stage=Number.isFinite(n)?Math.max(0,Math.min(9,n)):0;}show('line')}
  function launchMission(){if(intro.classList.contains('bacte-burst'))return;intro.classList.add('bacte-burst');setTimeout(()=>{intro.remove();if(typeof go==='function')go(0);refreshStage();},650)}
- launch.addEventListener('click',launchMission);start.addEventListener('click',launchMission);
+ launch.addEventListener('click',launchMission);
  document.getElementById('bacteCompanionToggle').addEventListener('click',()=>{companion.classList.toggle('open');if(companion.classList.contains('open'))refreshStage()});
  document.getElementById('bacteHint').addEventListener('click',()=>show('hint'));
  document.getElementById('bacteFact').addEventListener('click',()=>show('fact'));
