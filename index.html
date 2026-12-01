@@ -266,7 +266,7 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 <style>
 /* Bacté-Pote : compagnon de mission */
 .bacte-welcome{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin:0 0 24px;padding:22px;border:1px solid #c9d9c5;border-radius:22px;background:linear-gradient(120deg,#f1f8e9,#fff8e6);box-shadow:0 10px 28px #244b3612}
-.bacte-avatar{display:grid;place-items:center;width:92px;height:92px;border-radius:28px;background:#dcebd4 url("https://img.magnific.com/premium-vector/cute-cartoon-style-bacteria-mascot-isolated-white-background_1174662-3684.jpg?semt=ais_hybrid&w=740&q=80") center/contain no-repeat;font-size:0;box-shadow:inset 0 0 0 5px #ffffffaa}
+.bacte-avatar{display:grid;place-items:center;width:92px;height:92px;border-radius:28px;background:#dcebd4 url("bacte-pote.jpg.avif") center/contain no-repeat;font-size:0;box-shadow:inset 0 0 0 5px #ffffffaa}
 .bacte-tag{font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#527b45}.bacte-welcome h3{margin:4px 0 8px;color:#204a35;font-size:1.22rem}.bacte-welcome p{margin:7px 0}
 .bacte-talk{display:flex;gap:12px;align-items:flex-start;margin:14px 0 20px;padding:13px 17px;border-left:5px solid #edc45e;border-radius:15px;background:linear-gradient(100deg,#fff8df,#fffefa);box-shadow:0 5px 16px #2433290d}
 .bacte-mini{flex:0 0 38px;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#e4efdc;font-size:1.45rem}.bacte-talk p{margin:2px 0;font-weight:560;color:#344a38}
@@ -330,7 +330,7 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 <!-- Accueil immersif de Bacté-Pote -->
 <div id="bacteIntro" class="bacte-intro" role="dialog" aria-modal="true" aria-labelledby="bacteIntroTitle">
  <div class="bacte-intro-card"><div class="bacte-intro-kicker">🌧️ Exploitation de Ker-Vert • Mission urgente</div>
-  <button type="button" class="bacte-intro-character" id="bacteIntroGo" aria-label="Cliquer sur Bacté-Pote pour commencer"><img class="bacte-big-germ" src="https://img.magnific.com/premium-vector/cute-cartoon-style-bacteria-mascot-isolated-white-background_1174662-3684.jpg?semt=ais_hybrid&w=740&q=80" alt="Bacté-Pote, une bactérie verte souriante"><span class="bacte-click-hint">Clique sur moi !</span></button>
+  <button type="button" class="bacte-intro-character" id="bacteIntroGo" aria-label="Cliquer sur Bacté-Pote pour commencer"><img class="bacte-big-germ" src="bacte-pote.jpg.avif" alt="Bacté-Pote, une bactérie verte souriante"><span class="bacte-click-hint">Clique sur moi !</span></button>
   <div class="bacte-intro-copy"><h1 id="bacteIntroTitle">Degemer mat l’apprenti !</h1><h2>Moi, c’est <strong>Bacté-Pote</strong>, ta bonne bactérie lactique préférée ! 🦠☔</h2>
    <p>Ici, à l’exploitation de <strong>Ker-Vert</strong>, on connaît la musique : entre deux averses de crachin breton, il faut aller vite pour rentrer l’herbe ou le maïs et fermer le silo ! Mon job, c’est de transformer les sucres en bon acide lactique pour garder le fourrage au frais.</p>
    <p>Mais là, c’est la tempête sous la bâche : le silo chauffe, le pH grimpe et mes pires ennemis les <i>Clostridium</i> menacent le stock des vaches ! Enfile tes bottes en caoutchouc et viens m’aider à mener l’enquête. On a <strong>50 minutes</strong> pour sauver la récolte !</p>
@@ -339,7 +339,7 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 </div>
 <div class="bacte-companion" id="bacteCompanion" aria-live="polite">
  <div class="bacte-bubble" id="bacteBubble"><div class="bacte-bubble-title" id="bacteBubbleTitle">Bacté-Pote te conseille</div><p id="bacteBubbleText">Ouvre l’œil : chaque détail du silo compte !</p><div class="bacte-bubble-actions"><button type="button" id="bacteHint">💡 Mon indice</button><button type="button" id="bacteFact">🌟 Le savais-tu ?</button></div></div>
- <button type="button" class="bacte-companion-button" id="bacteCompanionToggle" aria-label="Afficher les conseils de Bacté-Pote"><img class="bacte-mini-germ" src="https://img.magnific.com/premium-vector/cute-cartoon-style-bacteria-mascot-isolated-white-background_1174662-3684.jpg?semt=ais_hybrid&w=740&q=80" alt=""></button>
+ <button type="button" class="bacte-companion-button" id="bacteCompanionToggle" aria-label="Afficher les conseils de Bacté-Pote"><img class="bacte-mini-germ" src="bacte-pote.jpg.avif" alt=""></button>
 </div>
 
 <header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button><button class="gold" type="button" onclick="profAccess()">🔑 Espace prof</button></div></div><div class="progress"><i id="bar"></i></div></header>
