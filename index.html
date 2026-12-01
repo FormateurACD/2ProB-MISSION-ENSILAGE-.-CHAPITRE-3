@@ -147,7 +147,23 @@ button.secondary{box-shadow:none}
 </style>
 
 
-<style>.access-note{margin:18px 0;padding:14px 16px;border:1px dashed #9aaf8f;border-radius:12px;background:#f2f7ed;color:#31543a}.access-note button{margin-top:8px}</style></head>
+<style>.access-note{margin:18px 0;padding:14px 16px;border:1px dashed #9aaf8f;border-radius:12px;background:#f2f7ed;color:#31543a}.access-note button{margin-top:8px}</style>
+<style>
+/* Fenêtres intégrées au thème de la mission */
+.dialog-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#10251dcc;backdrop-filter:blur(5px)}
+.dialog-overlay.open{display:flex;animation:dialogFade .18s ease-out}
+.dialog-card{width:min(100%,440px);background:var(--paper);border:1px solid #d8e3d1;border-radius:22px;padding:26px;box-shadow:0 24px 70px #081b12a6;animation:dialogRise .22s ease-out}
+.dialog-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e8f1df;font-size:1.55rem;margin-bottom:14px}
+.dialog-card h2{font-size:1.35rem;margin:0 0 7px}.dialog-card p{color:var(--muted);margin:0 0 18px}
+.dialog-card input{width:100%;padding:13px 14px;border:2px solid #cbd8c5;border-radius:11px;background:white;font:inherit;outline:none}
+.dialog-card input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px #76a85b25}
+.dialog-error{min-height:23px;color:var(--red);font-size:.88rem;font-weight:700;margin-top:8px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}.dialog-actions button{min-width:105px}
+.dialog-value{background:#edf4e8;border:1px solid #d5e3cd;border-radius:12px;padding:14px;font-weight:850;font-size:1.15rem;letter-spacing:.06em;color:var(--green);overflow-wrap:anywhere}
+@keyframes dialogFade{from{opacity:0}to{opacity:1}}@keyframes dialogRise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dialog-overlay.open,.dialog-card{animation:none}}
+</style>
+</head>
 <body>
 <header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button><button class="gold" type="button" onclick="profAccess()">🔑 Espace prof</button></div></div><div class="progress"><i id="bar"></i></div></header>
 <nav id="tabs"></nav>
@@ -349,11 +365,29 @@ names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)
 const tabPasswords=[null,'SILO2','PHASE3','DOC4','JEU5','LABO6','BUTY7','QUAL8','QUIZ9','FINAL10'];
 const professorPassword='PROF2026';
 const openedTabs=new Set();
-function go(i){
+const siteDialog=document.getElementById('siteDialog'),dialogForm=document.getElementById('dialogForm'),dialogInput=document.getElementById('dialogInput');
+function closeSiteDialog(value=null){siteDialog.classList.remove('open');dialogInput.value='';dialogForm.onsubmit=null;siteDialog._resolve?.(value);siteDialog._resolve=null}
+function askSitePassword(title,description){
+ return new Promise(resolve=>{
+  document.getElementById('dialogMark').textContent='🔐';document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=description;
+  dialogForm.hidden=false;document.getElementById('dialogValue').hidden=true;document.getElementById('dialogInfoActions').hidden=true;document.getElementById('dialogError').textContent='';dialogInput.value='';
+  siteDialog._resolve=resolve;siteDialog.classList.add('open');dialogInput.focus();
+  dialogForm.onsubmit=e=>{e.preventDefault();resolve(dialogInput.value);siteDialog.classList.remove('open');siteDialog._resolve=null};
+ });
+}
+function showSiteInfo(title,description,value){
+ document.getElementById('dialogMark').textContent='🔑';document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=description;
+ dialogForm.hidden=true;document.getElementById('dialogInfoActions').hidden=false;document.getElementById('dialogValue').hidden=false;document.getElementById('dialogValue').textContent=value;siteDialog.classList.add('open');
+}
+document.getElementById('dialogCancel').onclick=()=>closeSiteDialog(null);
+document.getElementById('dialogClose').onclick=()=>closeSiteDialog();
+siteDialog.addEventListener('click',e=>{if(e.target===siteDialog)closeSiteDialog(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siteDialog.classList.contains('open'))closeSiteDialog(null)});
+async function go(i){
  if(i!==0&&!openedTabs.has(i)){
-  const entered=prompt('Mot de passe pour l’onglet '+(i+1)+' — '+names[i]+' :');
+  const entered=await askSitePassword('Accès à l’atelier '+(i+1),names[i]+' — Saisis le mot de passe pour continuer.');
   if(entered===null)return;
-  if(entered!==tabPasswords[i]){alert('Mot de passe incorrect.');return}
+  if(entered!==tabPasswords[i]){showSiteInfo('Mot de passe incorrect','Vérifie le code communiqué par ton professeur.','');return}
   openedTabs.add(i);
  }
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
@@ -361,11 +395,11 @@ function go(i){
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function profAccess(){
- const entered=prompt('Mot de passe professeur :');
+async function profAccess(){
+ const entered=await askSitePassword('Espace professeur','Saisis le code professeur pour afficher les accès aux ateliers.');
  if(entered===null)return;
- if(entered!==professorPassword){alert('Mot de passe professeur incorrect.');return}
- alert('ESPACE PROF\nMot de passe professeur : '+professorPassword+'\n\n'+names.map((n,i)=>'Onglet '+(i+1)+' — '+n+' : '+(tabPasswords[i]||'Aucun mot de passe')).join('\n'));
+ if(entered!==professorPassword){showSiteInfo('Accès refusé','Le code professeur saisi est incorrect.','');return}
+ showSiteInfo('Espace professeur','Voici les mots de passe des ateliers :',names.map((n,i)=>'Onglet '+(i+1)+' — '+n+' : '+(tabPasswords[i]||'Aucun mot de passe')).join('   •   '));
 }
 function addNextPasswordButtons(){
  document.querySelectorAll('.panel').forEach((panel,i)=>{
@@ -374,7 +408,7 @@ function addNextPasswordButtons(){
   if(i<names.length-1){
    note.innerHTML='<b>🔐 Accès à l’atelier suivant</b><br>Le mot de passe du prochain onglet est disponible ici.';
    const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Afficher le mot de passe de l’onglet '+(i+2);
-   b.onclick=()=>alert('Mot de passe de l’onglet '+(i+2)+' — '+names[i+1]+' : '+tabPasswords[i+1]);
+   b.onclick=()=>showSiteInfo('Mot de passe de l’onglet '+(i+2),names[i+1],' '+tabPasswords[i+1]);
    note.appendChild(document.createElement('br'));note.appendChild(b);
   }else{note.innerHTML='<b>🔐 Fin des ateliers</b><br>Tu as atteint le dernier onglet.'}
   panel.appendChild(note);
