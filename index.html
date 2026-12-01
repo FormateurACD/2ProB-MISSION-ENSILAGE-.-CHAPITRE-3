@@ -10,7 +10,7 @@ header{background:linear-gradient(120deg,#193c2c,#426c46);color:white;padding:22
 .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:#d9e8d4}.title{font-size:clamp(1.35rem,3vw,2.2rem);font-weight:850;line-height:1.12;margin:5px 0}
 .stats{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700}.pill{background:#ffffff20;border:1px solid #ffffff3d;border-radius:99px;padding:7px 12px;font-size:.88rem}
 .progress{height:8px;background:#ffffff35;border-radius:99px;margin-top:16px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px clamp(12px,4vw,48px);background:#e8e5d8;border-bottom:1px solid var(--line);position:sticky;top:112px;z-index:4}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px clamp(12px,4vw,48px);background:#e8e5d8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
 nav button{white-space:nowrap;border:1px solid #cbd4c7;background:#f9f8f1;color:#395342;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer}
 nav button.active{background:var(--green);color:white;border-color:var(--green)}nav button:disabled{opacity:.42;cursor:not-allowed}
 main{max-width:1180px;margin:26px auto;padding:0 18px 70px}.panel{display:none}.panel.active{display:block}
@@ -34,7 +34,7 @@ input[type=range]{width:100%;accent-color:var(--leaf)}select,textarea,input[type
 .flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flow b{background:#e7eddf;border-radius:10px;padding:10px}.arrow{font-size:1.4rem;color:#80927d}
 table{width:100%;border-collapse:collapse}td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left}th{background:#edf1e8;color:var(--green)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:25px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{font-size:4.5rem}nav{top:138px}.silo{min-height:330px}.hotspot{width:38px;height:38px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{font-size:4.5rem}nav{top:0}.silo{min-height:330px}.hotspot{width:38px;height:38px}}
 </style>
 <style>
 /* Version immersive */
@@ -135,7 +135,7 @@ button.secondary{box-shadow:none}
 #p8 .quiz-question label:hover{background:#f0f6eb}
 #p8 input[type=radio]{accent-color:#3e7a4d;margin-top:5px}
 .scene-final{background:linear-gradient(#c9e5ed 0 56%,#9fbd79 56% 100%)}
-.scene-final .scene-hot{cursor:crosshair}
+.scene-final .scene-hot{cursor:pointer}
 .scene-final .scene-hot text{paint-order:stroke;stroke:#254d38;stroke-width:3px;stroke-linejoin:round;fill:#fff;font-weight:900}
 #p9 .mission-board{align-items:start}
 #p9 .detail-card{min-height:132px}
@@ -397,6 +397,10 @@ async function go(i){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 async function profAccess(){
+ if(document.body.classList.contains('prof-mode')){
+  showSiteInfo('Mode professeur déjà actif','Les accès et les outils professeur restent activés.','🔓 Mode professeur actif');
+  return;
+ }
  const entered=await askSitePassword('Espace professeur','Saisis le code professeur pour afficher les accès aux ateliers.');
  if(entered===null)return;
  if(entered!==professorPassword){showSiteInfo('Accès refusé','Le code professeur saisi est incorrect.','');return}
