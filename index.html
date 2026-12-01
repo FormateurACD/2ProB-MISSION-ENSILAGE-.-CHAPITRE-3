@@ -158,7 +158,7 @@ button.secondary{box-shadow:none}
 .dialog-card input{width:100%;padding:13px 14px;border:2px solid #cbd8c5;border-radius:11px;background:white;font:inherit;outline:none}
 .dialog-card input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px #76a85b25}
 .dialog-error{min-height:23px;color:var(--red);font-size:.88rem;font-weight:700;margin-top:8px}
-.dialog-actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:9px;margin-top:15px}.dialog-actions button{flex:1 1 0;min-width:0;white-space:nowrap}
+.dialog-actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:9px;margin-top:15px}.dialog-actions button{flex:1 1 0;min-width:0;white-space:nowrap}.dialog-all-actions>div{display:flex;flex:1;gap:9px}.dialog-all-actions>div[hidden]{display:none}.dialog-all-actions{width:100%}
 .dialog-value{background:#edf4e8;border:1px solid #d5e3cd;border-radius:12px;padding:14px;font-weight:850;font-size:1.15rem;letter-spacing:.06em;color:var(--green);overflow-wrap:anywhere}
 @keyframes dialogFade{from{opacity:0}to{opacity:1}}@keyframes dialogRise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.dialog-overlay.open,.dialog-card{animation:none}}
@@ -555,7 +555,7 @@ footer{background:linear-gradient(180deg,transparent,#e9efe5);border:0;border-ra
 <div class="source"><b>Références mobilisées :</b> ANSES, <a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">Bonnes pratiques de fabrication de l’ensilage</a> (2004), qualité de conservation et valeur nutritive ; ARVALIS, <a href="https://www.arvalis.fr/infos-techniques/un-diagnostic-rapide-de-letat-de-conservation-de-lensilage-de-mais" target="_blank" rel="noopener">Un diagnostic rapide de l’état de conservation de l’ensilage de maïs</a> — observations et analyses.</div>
 </section>
 </main><footer>Mission Ensilage • Ressource pédagogique interactive • Les valeurs du simulateur sont indicatives et ne remplacent pas une analyse de laboratoire ni un conseil technique.</footer>
-<div class="dialog-overlay" id="siteDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-card"><div class="dialog-mark" id="dialogMark">🔐</div><h2 id="dialogTitle">Accès à l’atelier</h2><p id="dialogText"></p><form id="dialogForm"><input id="dialogInput" type="password" autocomplete="off" placeholder="Saisir le mot de passe"><div class="dialog-error" id="dialogError" aria-live="polite"></div><div class="dialog-actions"><button type="button" class="secondary" id="dialogCancel">Annuler</button><button type="submit">Valider</button></div></form><div id="dialogValue" class="dialog-value" hidden></div><div class="dialog-actions" id="dialogInfoActions" hidden><button type="button" id="dialogClose">Fermer</button></div></div></div>
+<div class="dialog-overlay" id="siteDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-card"><div class="dialog-mark" id="dialogMark">🔐</div><h2 id="dialogTitle">Accès à l’atelier</h2><p id="dialogText"></p><form id="dialogForm"><input id="dialogInput" type="password" autocomplete="off" placeholder="Saisir le mot de passe"><div class="dialog-error" id="dialogError" aria-live="polite"></div></form><div id="dialogValue" class="dialog-value" hidden></div><div class="dialog-actions dialog-all-actions"><div id="dialogPasswordActions"><button type="button" class="secondary" id="dialogCancel">Annuler</button><button type="submit" form="siteDialogForm">Valider</button></div><div id="dialogInfoActions" hidden><button type="button" id="dialogClose">Fermer</button></div></div></div></div>
 <script>
 const names=['Briefing','Découverte du silo','Les 4 phases','Analyse documentaire','Escape game','Laboratoire','Butyrique','Conséquences','Challenge chrono','Mission finale'];
 let unlocked=0,done=new Set(),xp=0,seconds=3000,sound=false;
@@ -569,14 +569,14 @@ function closeSiteDialog(value=null){siteDialog.classList.remove('open');dialogI
 function askSitePassword(title,description){
  return new Promise(resolve=>{
   document.getElementById('dialogMark').textContent='🔐';document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=description;
-  dialogForm.hidden=false;document.getElementById('dialogValue').hidden=true;document.getElementById('dialogInfoActions').hidden=true;document.getElementById('dialogError').textContent='';dialogInput.value='';
+  dialogForm.hidden=false;document.getElementById('dialogValue').hidden=true;document.getElementById('dialogPasswordActions').hidden=false;document.getElementById('dialogInfoActions').hidden=true;document.getElementById('dialogError').textContent='';dialogInput.value='';
   siteDialog._resolve=resolve;siteDialog.classList.add('open');dialogInput.focus();
   dialogForm.onsubmit=e=>{e.preventDefault();resolve(dialogInput.value);siteDialog.classList.remove('open');siteDialog._resolve=null};
  });
 }
 function showSiteInfo(title,description,value){
  document.getElementById('dialogMark').textContent='🔑';document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=description;
- dialogForm.hidden=true;document.getElementById('dialogInfoActions').hidden=false;document.getElementById('dialogValue').hidden=false;document.getElementById('dialogValue').textContent=value;siteDialog.classList.add('open');
+ dialogForm.hidden=true;document.getElementById('dialogPasswordActions').hidden=true;document.getElementById('dialogInfoActions').hidden=false;document.getElementById('dialogValue').hidden=false;document.getElementById('dialogValue').textContent=value;siteDialog.classList.add('open');
 }
 document.getElementById('dialogCancel').onclick=()=>closeSiteDialog(null);
 document.getElementById('dialogClose').onclick=()=>closeSiteDialog();
