@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Ensilage — Sauver le stock de fourrage</title>
+<style>
+:root{--green:#244b36;--leaf:#5c8b4b;--cream:#f4f0e5;--paper:#fffdf7;--gold:#e5b84d;--red:#a94438;--ink:#243329;--muted:#66756a;--line:#d9dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#193c2c,#426c46);color:white;padding:22px clamp(16px,4vw,48px);position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #182b1e33}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:#d9e8d4}.title{font-size:clamp(1.35rem,3vw,2.2rem);font-weight:850;line-height:1.12;margin:5px 0}
+.stats{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700}.pill{background:#ffffff20;border:1px solid #ffffff3d;border-radius:99px;padding:7px 12px;font-size:.88rem}
+.progress{height:8px;background:#ffffff35;border-radius:99px;margin-top:16px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px clamp(12px,4vw,48px);background:#e8e5d8;border-bottom:1px solid var(--line);position:sticky;top:112px;z-index:4}
+nav button{white-space:nowrap;border:1px solid #cbd4c7;background:#f9f8f1;color:#395342;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}nav button:disabled{opacity:.42;cursor:not-allowed}
+main{max-width:1180px;margin:26px auto;padding:0 18px 70px}.panel{display:none}.panel.active{display:block}
+h2{font-size:1.7rem;color:var(--green);margin:0 0 12px}h3{color:var(--green);margin:0 0 8px}p{margin:.45rem 0 1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #253c2810;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.hero{background:linear-gradient(135deg,#e1ead9,#f8f0d7);border:1px solid #cdd9c7;border-radius:20px;padding:clamp(20px,4vw,38px);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.hero-art{font-size:clamp(4rem,10vw,8rem);text-align:center;filter:drop-shadow(0 8px 4px #3453)}.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#67805c;font-size:.78rem}
+button,.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 16px;font:700 1rem inherit;cursor:pointer}button:hover,.btn:hover{filter:brightness(1.1)}button.secondary{background:#e7eddf;color:var(--green);border:1px solid #cbd8c5}button.gold{background:#d7a93e;color:#292b20}button:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:.88rem;color:var(--muted)}.callout{border-left:5px solid var(--gold);background:#fff7df;padding:12px 15px;border-radius:8px;margin:12px 0}.success{color:#24623b;font-weight:800}.danger{color:#a33d31;font-weight:800}
+.silo{position:relative;min-height:390px;border-radius:18px;overflow:hidden;background:linear-gradient(#c9e2ef 0 48%,#94b86e 48% 70%,#63844c 70%);border:1px solid #c8d3c4;padding:18px}
+.silo-ground{position:absolute;bottom:0;left:0;right:0;height:29%;background:repeating-linear-gradient(165deg,#789456,#789456 12px,#6d874b 13px,#6d874b 24px)}
+.clamp{position:absolute;left:24%;right:15%;bottom:22%;height:44%;background:linear-gradient(160deg,#b9a36a,#7e6a43);clip-path:polygon(0 100%,8% 35%,35% 0,100% 20%,100% 100%);border:4px solid #e8dfc7}
+.tarp{position:absolute;left:24%;right:15%;bottom:52%;height:15%;background:#405b8a;transform:skewY(-7deg);border:3px solid #d5dce7;box-shadow:0 5px 8px #24364b55}
+.tractor{position:absolute;left:3%;bottom:24%;font-size:4rem}.probe{position:absolute;right:7%;bottom:25%;font-size:2.5rem}.warning-sign{position:absolute;right:7%;top:12%;font-size:2.8rem}
+.hotspot{position:absolute;border:2px solid white;background:#244b36e8;color:white;border-radius:50%;width:43px;height:43px;padding:0;font-size:1.2rem;box-shadow:0 2px 7px #0005}.hotspot:hover{transform:scale(1.08)}
+.phase{border-top:5px solid var(--leaf);cursor:pointer;transition:.2s}.phase:hover{transform:translateY(-3px)}.phase .num{font-size:2rem;font-weight:900;color:#b1c69f}
+input[type=range]{width:100%;accent-color:var(--leaf)}select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #bbc9b8;border-radius:9px;background:white;font:inherit}textarea{min-height:85px}
+.question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}.question label{display:block;padding:5px 0;cursor:pointer}.feedback{font-weight:700;margin-top:8px;min-height:24px}
+.badge{display:inline-block;background:#f5e6b6;color:#604c17;border-radius:99px;padding:6px 11px;font-weight:800;margin:4px}
+.track{height:12px;border-radius:20px;background:#e3e8df;overflow:hidden}.track span{display:block;height:100%;background:var(--leaf);width:0}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flow b{background:#e7eddf;border-radius:10px;padding:10px}.arrow{font-size:1.4rem;color:#80927d}
+table{width:100%;border-collapse:collapse}td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left}th{background:#edf1e8;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:25px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{font-size:4.5rem}nav{top:138px}.silo{min-height:330px}.hotspot{width:38px;height:38px}}
+</style>
+<style>
+/* Version immersive */
+.scene{position:relative;background:linear-gradient(#b8d7e7 0 52%,#8cae69 52% 100%);border:2px solid #a9bea0;border-radius:20px;overflow:hidden;min-height:440px;padding:12px}
+.scene svg{display:block;width:100%;height:auto;max-height:510px}
+.scene-hot{cursor:pointer;outline:none}.scene-hot:hover{filter:drop-shadow(0 0 7px #ffdb66);transform:translateY(-2px)}
+.scene-hot:focus{outline:4px solid #f4c64e}
+.scene-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0;color:#526552;font-size:.9rem}
+.detail-card{background:#fffdf7;border:2px solid #d5dfce;border-radius:16px;padding:18px;min-height:145px}
+.detail-card.found{border-color:#6d9c62;background:#f2f8ed}
+.clue{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#e8efdf;padding:6px 10px;margin:4px;font-weight:700;font-size:.86rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.time-node{background:#fff;border:2px solid #d7dfd1;border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:#294a35}
+.time-node.active{background:#e8f1df;border-color:#5c8b4b;box-shadow:0 0 0 3px #5c8b4b22}
+.time-node strong{display:block;font-size:1.05rem}.time-node small{color:#657564}
+.anim-lab{background:#edf4e8;border-radius:14px;padding:15px;min-height:145px;overflow:hidden}
+.bubble{display:inline-block;border-radius:50%;background:#c9e6c1;padding:13px;margin:6px;animation:floaty 2s ease-in-out infinite alternate}
+.bubble:nth-child(2){animation-delay:.3s}.bubble:nth-child(3){animation-delay:.7s}
+@keyframes floaty{from{transform:translateY(5px) scale(.92)}to{transform:translateY(-7px) scale(1.08)}}
+.phase-meter{height:13px;border-radius:20px;background:#dce4d7;overflow:hidden}.phase-meter span{display:block;height:100%;width:0;background:#6c9c4c;transition:width 1.2s}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:15px 0}
+.chain .step{border:2px dashed #bdcbb7;border-radius:12px;padding:12px;background:#fff;text-align:center;min-height:92px}
+.chain .step.active{border-style:solid;border-color:#5e8a4c;background:#eef5e9}
+.chain-arrow{font-size:1.5rem;color:#80947c}
+.source{font-size:.84rem;background:#f0f3eb;border-radius:10px;padding:10px;margin-top:12px;color:#51604f}
+.source a{color:#245b80;font-weight:700}
+.lab-result{border-radius:14px;padding:15px;background:#f2f5ed;border:1px solid #d8e2d0}
+.lab-result strong{font-size:1.1rem}
+.evidence-list{display:flex;gap:8px;flex-wrap:wrap}.evidence-list span{background:#f4ebcf;border:1px solid #e4d59e;border-radius:9px;padding:8px}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-option{border:2px solid #d6dfd0;border-radius:12px;padding:12px;background:#fff}
+.case-option label{display:block;padding:4px}
+.mission-board{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+.found-list{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:720px){.timeline{grid-template-columns:repeat(2,1fr)}.chain{grid-template-columns:1fr}.chain-arrow{transform:rotate(90deg);text-align:center}.mission-board{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.scene{min-height:280px}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style>
+/* Refonte visuelle : ambiance carnet d'enquête / exploitation */
+:root{--green:#214d38;--leaf:#76a85b;--cream:#f5f2e9;--paper:#fffefa;--gold:#f2c65d;--ink:#20352a}
+body{background:radial-gradient(circle at 15% 10%,#fffdf5 0,#f5f2e9 42%,#edf1e8 100%)}
+header{background:linear-gradient(115deg,#153b2a,#286344 58%,#73964f);border-bottom:4px solid #e7bd53}
+.title{letter-spacing:-.035em;text-shadow:0 2px 12px #0002}
+nav{background:#e5e9dd;backdrop-filter:blur(10px);box-shadow:0 5px 18px #233a2410}
+nav button{transition:transform .18s,background .18s,box-shadow .18s}
+nav button:hover{transform:translateY(-2px);box-shadow:0 5px 12px #244b3622}
+nav button.active{box-shadow:0 4px 0 #d9b24c}
+.panel.active{animation:panelIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card,.detail-card{box-shadow:0 10px 28px #29442d12;border:1px solid #dfe6d9}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 14px 30px #29442d1b}
+.hero{background:linear-gradient(135deg,#dcebd7,#fff1ca);box-shadow:0 16px 35px #314d2c12}
+.hero-art{animation:tractorBob 3s ease-in-out infinite}
+@keyframes tractorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.scene{background:#c9e2e8;box-shadow:0 15px 32px #263e2b20;border:3px solid #fff}
+.scene svg{filter:saturate(1.05)}
+.scene-hot{transform-box:fill-box;transform-origin:center;transition:filter .2s,transform .2s}
+.scene-hot:hover{transform:scale(1.045);filter:drop-shadow(0 0 9px #ffd65a)}
+.scene-hot circle.hot-ring{animation:ringPulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ringPulse{0%{stroke-width:3;opacity:1}75%{stroke-width:8;opacity:.25}100%{stroke-width:3;opacity:1}}
+.scene-caption{font-weight:750;color:#365a40}
+.detail-card{background:linear-gradient(135deg,#fffefa,#f1f7eb);box-shadow:inset 5px 0 #8eaf70;transition:background .25s}
+.detail-card.found{animation:cluePop .35s ease}
+@keyframes cluePop{0%{transform:scale(.985)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
+.clue{background:#e7f1df;border:1px solid #d2e3c8}
+button{box-shadow:0 3px 0 #142f22;transition:transform .14s,filter .14s}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #142f22}
+button.secondary{box-shadow:none}
+.time-node{transition:all .22s}
+.time-node:hover{transform:translateY(-3px)}
+.phase-meter span,.track span{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#p8 .quiz-intro{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#eaf3e3,#fff3d3);border:1px solid #d5e2ce;border-radius:18px;padding:17px}
+#p8 .quiz-question{border:1px solid #dce5d6;border-radius:15px;background:#fff;padding:16px;margin:12px 0;transition:border .2s,transform .2s}
+#p8 .quiz-question:hover{border-color:#9bb98a;transform:translateX(3px)}
+#p8 .quiz-question label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px}
+#p8 .quiz-question label:hover{background:#f0f6eb}
+#p8 input[type=radio]{accent-color:#3e7a4d;margin-top:5px}
+.scene-final{background:linear-gradient(#c9e5ed 0 56%,#9fbd79 56% 100%)}
+.scene-final .scene-hot{cursor:crosshair}
+.scene-final .scene-hot text{paint-order:stroke;stroke:#254d38;stroke-width:3px;stroke-linejoin:round;fill:#fff;font-weight:900}
+#p9 .mission-board{align-items:start}
+#p9 .detail-card{min-height:132px}
+#p9 textarea{min-height:95px;border:1px solid #cbd9c5;background:#fffef9}
+#p9 textarea:focus,select:focus{outline:3px solid #d6e8c8;border-color:#6b9659}
+.magnifier-tip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;background:#fff4d5;border:1px solid #e8d18c;border-radius:99px;font-weight:750;color:#624c1c}
+@media(max-width:700px){.scene{min-height:0}.scene svg{min-height:250px}#p8 .quiz-question:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.panel.active,.hero-art,.scene-hot circle.hot-ring{animation:none!important}.card,.scene-hot,button{transition:none!important}}
+</style>
+
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Simulateur pédagogique • Seconde professionnelle CGEA</div><div class="title">🚜 Mission Ensilage : Sauver le stock de fourrage de l'exploitation</div></div><div class="stats"><span class="pill">⭐ <span id="xp">0</span> XP</span><span class="pill">🏅 <span id="rank">Apprenti</span></span><span class="pill">⏱ <span id="clock">50:00</span></span><button class="secondary" id="sound" aria-pressed="false">🔇 Sons désactivés</button></div></div><div class="progress"><i id="bar"></i></div></header>
+<nav id="tabs"></nav>
+<main>
+<section class="panel active" id="p0"><div class="hero"><div><div class="eyebrow">Dossier urgent • Exploitation du Val Vert</div><h2>Le stock de fourrage est menacé !</h2><p>Le responsable de l'exploitation a détecté une odeur anormale dans le silo. Le pH est trop élevé et une partie du fourrage chauffe. Tu es chargé(e) de mener l'enquête, de comprendre les fermentations et de proposer un plan de sauvetage.</p><div class="callout"><b>Ta mission :</b> examiner le silo, reconstituer les étapes de l'ensilage, diagnostiquer les défauts de conservation et protéger la valeur alimentaire du fourrage.</div><button onclick="complete(0);go(1)">Commencer la mission →</button></div><div class="hero-art">🌾🚜🏚️</div></div><div class="grid"><div class="card"><h3>🎯 Objectifs</h3><ul><li>Expliquer les 4 phases de l'ensilage.</li><li>Comprendre le rôle des coliformes et bactéries lactiques.</li><li>Relier oxygène, pH et conservation.</li><li>Identifier les causes et effets d'une fermentation butyrique.</li><li>Relier pratiques agricoles et qualité alimentaire.</li></ul></div><div class="card"><h3>📋 Brief de travail</h3><p>Durée indicative : <b>50 minutes</b>.</p><p>Explore les 9 ateliers, gagne de l'expérience et termine par un diagnostic argumenté.</p><p class="small">Tes résultats sont enregistrés dans le navigateur de cet appareil.</p></div></div></section>
+
+<section class="panel" id="p1">
+<h2>1. Découverte du silo — Inspection de terrain</h2>
+<p>Tu arrives sur l'exploitation. Explore la scène en cliquant sur les zones cerclées : chaque observation ajoute une pièce au dossier.</p>
+<div class="scene">
+<svg viewBox="0 0 960 500" role="img" aria-label="Illustration colorée d'un silo couloir, d'un tracteur tassement et d'une sonde pH professionnelle">
+<defs>
+ <linearGradient id="farmSky" x2="0" y2="1"><stop stop-color="#a9d8ee"/><stop offset="1" stop-color="#eaf4df"/></linearGradient>
+ <linearGradient id="silageMass" x2="0" y2="1"><stop stop-color="#b9b45c"/><stop offset="1" stop-color="#657d3d"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#8e4d3a"/><stop offset="1" stop-color="#5e382e"/></linearGradient>
+ <filter id="softShadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".22"/></filter>
+</defs>
+<rect width="960" height="500" fill="url(#farmSky)"/>
+<circle cx="835" cy="72" r="36" fill="#ffda75"/>
+<path d="M0 300 Q160 240 330 292 T690 275 T960 285V500H0Z" fill="#8bb36d"/>
+<path d="M0 385 Q180 345 360 382 T720 370 T960 380V500H0Z" fill="#638d4f"/>
+<!-- haies et arbres -->
+<g fill="#4d8752"><circle cx="75" cy="270" r="35"/><circle cx="112" cy="260" r="42"/><circle cx="150" cy="275" r="30"/><circle cx="875" cy="270" r="37"/><circle cx="910" cy="278" r="28"/></g>
+<!-- bâtiment en arrière-plan -->
+<g filter="url(#softShadow)"><path d="M75 240L195 145L315 240V365H75Z" fill="#bd684c" stroke="#754334" stroke-width="8"/><path d="M55 242L195 128L335 242" fill="none" stroke="#65483a" stroke-width="18"/><rect x="125" y="270" width="140" height="95" fill="#f2dfb6"/><path d="M125 270L195 220L265 270" fill="#754334"/><rect x="180" y="302" width="34" height="63" fill="#78503b"/></g>
+<!-- silo couloir -->
+<g filter="url(#softShadow)">
+ <path d="M345 350L390 190L820 190L885 350Z" fill="#d8ddd2" stroke="#718477" stroke-width="12"/>
+ <path d="M382 330Q425 180 605 202Q760 185 846 330L846 350H382Z" fill="url(#silageMass)"/>
+ <path d="M380 270Q560 130 850 268L855 286Q610 208 390 294Z" fill="#426d91" stroke="#e9f1f4" stroke-width="8"/>
+ <path d="M390 277Q590 200 850 277" fill="none" stroke="#a9c5d5" stroke-width="4" stroke-dasharray="14 8"/>
+ <text x="610" y="390" font-size="24" font-weight="900" text-anchor="middle" fill="#fff" stroke="#38533b" stroke-width="2" paint-order="stroke">SILO COULOIR</text>
+</g>
+<!-- tracteur tasseur stylisé -->
+<g transform="translate(270 350)" filter="url(#softShadow)">
+ <rect x="0" y="12" width="160" height="54" rx="13" fill="#e2b12f" stroke="#6b5525" stroke-width="5"/>
+ <path d="M76 12V-28Q78 -38 92 -38H126L146 12Z" fill="#e2b12f" stroke="#6b5525" stroke-width="5"/>
+ <path d="M92 -29H122L135 5H92Z" fill="#a9d9e8" stroke="#566f67" stroke-width="3"/>
+ <rect x="15" y="-2" width="48" height="20" fill="#d99d25"/>
+ <circle cx="37" cy="70" r="28" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/><circle cx="135" cy="70" r="23" fill="#29352e" stroke="#d7d9ca" stroke-width="6"/>
+ <path d="M0 55H-22V30H8" fill="none" stroke="#5b6b57" stroke-width="8"/>
+</g>
+<!-- vraie sonde pH stylisée -->
+<g transform="translate(860 105)" filter="url(#softShadow)">
+ <rect x="-42" y="0" width="84" height="112" rx="15" fill="#263e3a" stroke="#f4f4e8" stroke-width="5"/>
+ <rect x="-31" y="13" width="62" height="47" rx="6" fill="#c8e8bd" stroke="#111f1c" stroke-width="3"/>
+ <text x="0" y="45" text-anchor="middle" font-size="27" font-family="monospace" font-weight="900" fill="#204b32">5.1</text>
+ <text x="0" y="78" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">pH MÈTRE</text>
+ <circle cx="0" cy="94" r="7" fill="#e5b94c"/>
+ <path d="M0 112V245" stroke="#36443d" stroke-width="9" stroke-linecap="round"/>
+ <path d="M0 245L-9 260L9 260Z" fill="#c7d2c8"/>
+</g>
+<!-- hotspot badges -->
+<g class="scene-hot" onclick="inspectSilo('tas')" tabindex="0" role="button" aria-label="Examiner le fourrage"><circle class="hot-ring" cx="600" cy="250" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="600" y="258" text-anchor="middle" font-size="23">1</text></g>
+<g class="scene-hot" onclick="inspectSilo('bache')" tabindex="0" role="button" aria-label="Examiner la bâche"><circle class="hot-ring" cx="710" cy="208" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="710" y="216" text-anchor="middle" font-size="23">2</text></g>
+<g class="scene-hot" onclick="inspectSilo('tracteur')" tabindex="0" role="button" aria-label="Examiner le tracteur"><circle class="hot-ring" cx="350" cy="375" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="350" y="383" text-anchor="middle" font-size="23">3</text></g>
+<g class="scene-hot" onclick="inspectSilo('sonde')" tabindex="0" role="button" aria-label="Lire la sonde pH"><circle class="hot-ring" cx="860" cy="120" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="860" y="128" text-anchor="middle" font-size="23">4</text></g>
+<g class="scene-hot" onclick="inspectSilo('terre')" tabindex="0" role="button" aria-label="Examiner la terre"><circle class="hot-ring" cx="160" cy="410" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="160" y="418" text-anchor="middle" font-size="23">5</text></g>
+<g class="scene-hot" onclick="inspectSilo('grange')" tabindex="0" role="button" aria-label="Examiner le bâtiment"><circle class="hot-ring" cx="195" cy="185" r="24" fill="#f8d15b" fill-opacity=".92" stroke="#fff" stroke-width="4"/><text x="195" y="193" text-anchor="middle" font-size="23">6</text></g>
+<text x="480" y="478" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" stroke="#38533b" stroke-width="3" paint-order="stroke">CHANTIER DE RÉCOLTE • OBSERVE AVANT DE DIAGNOSTIQUER</text>
+</svg></div>
+<div class="scene-caption"><span>🟢 Clique sur un objet de la scène (ou son numéro).</span><span id="siloCount">0 / 6 observations relevées</span></div>
+<div class="detail-card" id="siloDetail"><h3>📒 Carnet de terrain</h3><p>Commence par examiner le silo, les engins et les mesures. Les observations seront réutilisées dans ton diagnostic final.</p></div>
+<div class="card"><h3>Observations collectées</h3><div id="siloClues" class="found-list"><span class="clue">Aucune observation pour le moment</span></div></div>
+<button onclick="complete(1);go(2)">Terminer l'inspection →</button></section>
+
+<section class="panel" id="p2">
+<h2>2. Les quatre phases de l'évolution de l'ensilage</h2>
+<div class="callout"><b>Attention à ne pas confondre :</b> les <b>4 phases</b> décrivent l'évolution biologique du fourrage dans le silo. Le chantier agricole, lui, comporte plusieurs opérations pratiques (fauche/récolte, hachage, transport, remplissage-tassement, fermeture). Ce ne sont pas les mêmes découpages.</div>
+<p>Sélectionne une phase sur la frise. Observe l'animation puis réponds à la question.</p>
+<div class="timeline">
+<button class="time-node active" onclick="showPhase(0)"><strong>01 · Mise en silo</strong><small>Respiration / oxygène</small></button>
+<button class="time-node" onclick="showPhase(1)"><strong>02 · Fermentation</strong><small>Acidification lactique</small></button>
+<button class="time-node" onclick="showPhase(2)"><strong>03 · Stabilisation</strong><small>Silo fermé</small></button>
+<button class="time-node" onclick="showPhase(3)"><strong>04 · Dégradation</strong><small>Air / reprises fermentaires</small></button>
+</div>
+<div class="card" id="phaseDetail">
+<div class="eyebrow" id="phaseKicker">Phase 1 · premières heures</div><h3 id="phaseTitle">Mise en silo : l'oxygène doit disparaître</h3>
+<p id="phaseText">Après la récolte, le fourrage contient encore de l'air. Les cellules végétales et les microorganismes respirent et consomment l'oxygène. Le tassement et la fermeture rapide accélèrent le passage vers un milieu anaérobie.</p>
+<div class="anim-lab" id="phaseAnim"><div class="bubble">O₂</div><div class="bubble">O₂</div><div class="bubble">🌿</div><p><b>L'air emprisonné diminue progressivement.</b></p></div>
+<div style="margin-top:12px"><div class="phase-meter"><span id="phaseMeter" style="width:25%"></span></div><p class="small" id="phaseCaption">Schéma animé : l'oxygène est consommé après la fermeture.</p></div>
+<div class="callout"><b>Question flash :</b> <span id="phaseQuestion">Pourquoi tasse-t-on le fourrage ?</span><br><div id="phaseAnswers"></div><div class="feedback" id="phaseFeedback"></div></div>
+<div class="source" id="phaseSource">Référence : ANSES, Bonnes pratiques de fabrication de l’ensilage, 2004, partie « évolution d’un fourrage ensilé » et « présence d’oxygène ».</div>
+</div>
+<button onclick="complete(2);go(3)">Valider les quatre phases →</button>
+</section>
+
+<section class="panel" id="p3"><h2>3. Analyse documentaire</h2><div class="grid"><div class="card"><h3>Document A — Acidification</h3><p>Au début, l'oxygène présent dans la masse est consommé. Des bactéries dites coliformes, capables de vivre avec ou sans oxygène (aérobies facultatives), peuvent utiliser les sucres et produire différents acides. Ensuite, lorsque le milieu devient pauvre en oxygène et que les conditions deviennent favorables, les bactéries lactiques se multiplient et produisent principalement de l'acide lactique.</p><div style="font-size:2rem;text-align:center">🍬 → 🦠 → 🧪 → pH ↓</div><p class="small">Schéma simplifié : les fermentations transforment les sucres solubles en acides.</p></div><div class="card"><h3>Document B — Succession microbienne</h3><div class="flow"><b>Air résiduel</b><span class="arrow">→</span><b>Consommation O₂</b><span class="arrow">→</span><b>Milieu anaérobie</b><span class="arrow">→</span><b>Bactéries lactiques</b></div><p>« Anaérobie » signifie que le milieu est privé d'oxygène ou en contient très peu. Un tassement efficace et une bâche étanche favorisent cette situation.</p></div></div>
+<div class="card"><h3>Questions de compréhension</h3>
+<div class="question"><b>1. Quels microorganismes interviennent au début de l'évolution ?</b><label><input type="radio" name="doc1" value="a"> Les bactéries coliformes</label><label><input type="radio" name="doc1" value="b"> Les moisissures uniquement</label></div>
+<div class="question"><b>2. Que deviennent les sucres solubles ?</b><label><input type="radio" name="doc2" value="a"> Ils disparaissent sans transformation</label><label><input type="radio" name="doc2" value="b"> Ils sont transformés en acides par les bactéries</label></div>
+<div class="question"><b>3. Pourquoi le pH diminue-t-il ?</b><label><input type="radio" name="doc3" value="a"> Parce que des acides sont produits</label><label><input type="radio" name="doc3" value="b"> Parce que le fourrage sèche</label></div>
+<div class="question"><b>4. Que signifie « anaérobie » ?</b><label><input type="radio" name="doc4" value="a"> Présence importante d'air</label><label><input type="radio" name="doc4" value="b"> Absence ou très faible présence d'oxygène</label></div><button onclick="quizDocs()">Corriger mes réponses</button><div class="feedback" id="docfeed"></div></div><button onclick="complete(3);go(4)">Continuer →</button></section>
+
+<section class="panel" id="p4">
+<h2>4. Escape game — Remonter la chaîne du problème</h2>
+<p>Le silo est suspect. Ton travail : retrouver le mécanisme qui relie les indices au risque. Il ne s'agit pas de choisir « 4 ou 5 » indices : il y a <b>4 indices observés</b> et <b>3 maillons à reconstituer</b>.</p>
+<div class="grid">
+<div class="card"><h3>📁 Dossier d'alerte : silo B</h3><div class="evidence-list"><span>🧪 pH = 5,1</span><span>💨 Poches d'air</span><span>🌡️ Échauffement</span><span>👃 Odeur anormale</span></div><p class="small">Les observations sont des indices. À toi de construire une explication cohérente.</p></div>
+<div class="card"><h3>🎯 Mission</h3><p>Choisis un élément dans chaque colonne pour compléter la chaîne.</p><div class="question"><b>1. Cause probable</b><select id="escapeCause"><option value="">Choisir une cause…</option><option value="air">Tassement insuffisant / entrée d'air</option><option value="terre">Fourrage très propre et sans contamination</option><option value="seal">Bâche parfaitement étanche</option></select></div><div class="question"><b>2. Effet sur le milieu</b><select id="escapeEffect"><option value="">Choisir un effet…</option><option value="slow">L'installation de l'anaérobiose et l'acidification sont retardées</option><option value="fast">Le pH chute immédiatement et le silo est stabilisé</option><option value="none">Aucun effet sur les microorganismes</option></select></div><div class="question"><b>3. Risque final</b><select id="escapeRisk"><option value="">Choisir un risque…</option><option value="bad">Échauffement et développement possible de flores indésirables</option><option value="good">Conservation parfaite garantie</option><option value="dry">Séchage complet du fourrage dans le silo</option></select></div><button onclick="checkEscape()">Valider la chaîne</button><div class="feedback" id="escapeFeedback"></div></div>
+</div>
+<div class="card"><h3>Chaîne reconstituée</h3><div class="chain"><div class="step" id="chain1">Cause<br><small>En attente</small></div><div class="chain-arrow">→</div><div class="step" id="chain2">Mécanisme<br><small>En attente</small></div><div class="chain-arrow">→</div><div class="step" id="chain3">Conséquence<br><small>En attente</small></div></div><p class="small">Nuance scientifique : l'air favorise notamment respiration, échauffement, levures et moisissures et retarde l'installation des conditions favorables à la fermentation lactique. La fermentation butyrique dépend aussi d'autres facteurs, notamment contamination par la terre, humidité et acidification insuffisante.</p></div>
+<button onclick="complete(4);go(5)">Passer au laboratoire →</button></section>
+
+<section class="panel" id="p5">
+<h2>5. Laboratoire de l'ensilage — Simulateur raisonné</h2>
+<p>Tu es technicien·ne. Fais varier les conditions de confection du silo et observe le niveau de risque. <b>Ce simulateur est qualitatif :</b> il ne prétend pas calculer un pH réel à partir de trois curseurs.</p>
+<div class="grid">
+<div class="card"><h3>Réglages du chantier</h3><label>Humidité du fourrage (repère pédagogique) : <b id="labHumVal">65 %</b></label><input id="labHum" type="range" min="35" max="85" value="65" oninput="runLab()"><p class="small">Un fourrage trop humide peut favoriser les écoulements et certaines fermentations indésirables ; l'effet dépend du type de fourrage et de sa matière sèche.</p>
+<label>Qualité du tassement : <b id="labTassVal">70 / 100</b></label><input id="labTass" type="range" min="0" max="100" value="70" oninput="runLab()"><p class="small">Le tassement réduit la porosité et chasse l'air.</p>
+<label>Entrées d'air / défaut d'étanchéité : <b id="labAirVal">25 / 100</b></label><input id="labAir" type="range" min="0" max="100" value="25" oninput="runLab()"><p class="small">Les entrées d'air ralentissent l'installation de l'anaérobiose et peuvent provoquer échauffement et pertes.</p>
+<label>Contamination par la terre : <b id="labTerreVal">20 / 100</b></label><input id="labTerre" type="range" min="0" max="100" value="20" oninput="runLab()"></div>
+<div class="card"><h3>Diagnostic du modèle</h3><div class="lab-result"><p>Installation d'un milieu anaérobie : <strong id="labAna">Plutôt favorable</strong></p><p>Risque de conservation défectueuse : <strong id="labRisk">Modéré</strong></p><p>Risque de fermentation butyrique : <strong id="labBut">À surveiller</strong></p><div class="track"><span id="labBar"></span></div><p id="labAdvice"></p></div><p class="small">Pas de valeur de pH inventée : en pratique, le pH doit être mesuré et interprété avec la teneur en matière sèche, le type de fourrage et les résultats d'analyse. Le repère 4,5 est celui utilisé dans le cours, pas un seuil universel.</p></div>
+</div>
+<div class="card"><h3>Sur quoi repose ce simulateur ?</h3><ul><li>Le tassement et l'étanchéité réduisent la porosité et la présence d'oxygène.</li><li>L'air retarde l'anaérobiose et peut favoriser les échauffements et les pertes.</li><li>La terre est une source de spores butyriques ; le risque dépend aussi de l'humidité et de l'acidification.</li></ul>
+<div class="source"><b>Bibliographie utilisée :</b><br>• ARVALIS, <a href="https://www.arvalis.fr/infos-techniques/et-si-le-bon-dimensionnement-des-silos-etait-le-meilleur-conservateur" target="_blank" rel="noopener">Silo maïs : comment optimiser la conservation ?</a> — tassement, porosité et oxygène.<br>• ARVALIS, <a href="https://www.arvalis.fr/infos-techniques/reussir-son-chantier-densilage" target="_blank" rel="noopener">Récolte de maïs : hacher, tasser et bien refermer le silo</a> — terre, spores butyriques, étanchéité.<br>• ANSES, <a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">Bonnes pratiques de fabrication de l’ensilage</a> (2004), chapitres « anaérobiose », « acidification », « germes butyriques » — interprétation du pH et facteurs de conservation.</div></div>
+<button onclick="complete(5);go(6)">Terminer l'expérience →</button></section>
+
+<section class="panel" id="p6">
+<h2>6. Enquête — Comprendre la fermentation butyrique</h2>
+<div class="hero"><div><div class="eyebrow">Laboratoire microbiologique</div><h3>Un silo sent le rance, le putride ou le beurre rance ? Enquête.</h3><p>La fermentation butyrique est une fermentation indésirable liée à des bactéries du groupe des <i>Clostridium</i>. Elle peut transformer certains produits de fermentation en acide butyrique, produire des gaz et dégrader la qualité de conservation.</p><p><b>Important :</b> une odeur seule ne suffit pas à confirmer le diagnostic. On croise les observations avec l'historique du chantier et, si nécessaire, une analyse.</p></div><div class="hero-art">🧫🔬</div></div>
+<div class="card"><h3>Étape 1 — Examine les indices</h3><div class="case-grid">
+<div class="case-option"><b>🟤 Indice A : terre sur le fourrage</b><p>La terre peut apporter des spores de bactéries butyriques.</p><label><input type="radio" name="clueA" value="risk"> Facteur de risque</label><label><input type="radio" name="clueA" value="safe"> Aucun lien</label></div>
+<div class="case-option"><b>💧 Indice B : ensilage très humide</b><p>Un excès d'humidité peut favoriser les conditions propices aux fermentations indésirables.</p><label><input type="radio" name="clueB" value="risk"> Facteur de risque</label><label><input type="radio" name="clueB" value="safe"> Aucun lien</label></div>
+<div class="case-option"><b>🛞 Indice C : couches épaisses et mal tassées</b><p>Des poches d'air persistent ; la fermentation et la stabilisation sont perturbées.</p><label><input type="radio" name="clueC" value="risk"> Facteur de risque de mauvaise conservation</label><label><input type="radio" name="clueC" value="safe"> Garantie de bonne conservation</label></div>
+<div class="case-option"><b>🧪 Indice D : acidification insuffisante</b><p>Un pH trop élevé laisse davantage de possibilités aux microorganismes indésirables.</p><label><input type="radio" name="clueD" value="risk"> Facteur de risque</label><label><input type="radio" name="clueD" value="safe"> Protection renforcée</label></div></div><button onclick="checkButyricCase()">Analyser les quatre indices</button><div class="feedback" id="butyricCaseFeedback"></div></div>
+<div class="card"><h3>Étape 2 — Quel est le mécanisme ?</h3><div class="flow"><b>Contamination / conditions favorables</b><span class="arrow">→</span><b>Développement de Clostridium</b><span class="arrow">→</span><b>Fermentation butyrique</b><span class="arrow">→</span><b>Qualité dégradée</b></div><p>Conséquences possibles : odeur désagréable, pertes de matière et de valeur alimentaire, moindre appétence. La gravité dépend de l'ampleur de la déviation fermentaire.</p></div>
+<div class="card"><h3>Étape 3 — Choisis les mesures de prévention</h3><div id="preventionChoices"><label><input type="checkbox" value="cut"> Régler la hauteur de coupe pour éviter de ramasser de la terre</label><br><label><input type="checkbox" value="clean"> Garder les zones de circulation et le silo propres</label><br><label><input type="checkbox" value="tamp"> Tasser en couches régulières et fermer rapidement</label><br><label><input type="checkbox" value="seal"> Assurer une bâche étanche et bien lestée</label><br><label><input type="checkbox" value="soil"> Racler volontairement le sol pour remplir plus vite</label></div><button onclick="checkPrevention()">Valider le plan de prévention</button><div class="feedback" id="preventionFeedback"></div></div>
+<div class="source"><b>Références :</b> ANSES, <a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">Bonnes pratiques de fabrication de l’ensilage</a> (2004), sections 2.3 « bactéries butyriques » et 4.2 « contamination par les germes butyriques » ; ARVALIS, <a href="https://www.arvalis.fr/infos-techniques/reussir-son-chantier-densilage" target="_blank" rel="noopener">Réussir son chantier d’ensilage</a>, prévention de la terre et maîtrise de l'anaérobiose.</div>
+<button onclick="complete(6);go(7)">Clore l'enquête →</button></section>
+
+<section class="panel" id="p7"><h2>7. Conséquences économiques et alimentaires</h2><p>Compare les deux silos et sélectionne les impacts associés au silo dégradé.</p><div class="grid"><div class="card"><div style="font-size:3rem">🌱</div><h3>Silo A — Réussi</h3><p>pH rapidement abaissé, masse bien tassée, absence d'air, odeur agréable et bonne stabilité.</p><span class="badge">Valeur nutritive préservée</span></div><div class="card"><div style="font-size:3rem">🤢</div><h3>Silo B — Butyrique</h3><p>pH trop élevé, odeur désagréable, fourrage altéré et échauffement possible.</p><span class="badge">Risque de pertes</span></div></div><div class="card"><h3>Quels impacts peuvent toucher le silo B ?</h3><div id="impacts"><label><input type="checkbox" value="energie"> Perte de valeur énergétique</label><br><label><input type="checkbox" value="proteine"> Dégradation / perte de protéines</label><br><label><input type="checkbox" value="appetence"> Baisse de l'appétence</label><br><label><input type="checkbox" value="gaspillage"> Refus à l'auge et gaspillage</label><br><label><input type="checkbox" value="amelioration"> Amélioration automatique de la qualité</label></div><button onclick="economy()">Analyser les impacts</button><div class="feedback" id="econfeed"></div></div><button onclick="complete(7);go(8)">Passer au challenge →</button></section>
+
+<section class="panel" id="p8">
+<h2>8. Challenge chrono — 10 questions</h2>
+<p>Le défi express : réponds aux 10 questions. Tout s’affiche immédiatement, sans attente entre les questions.</p>
+<div class="quiz-intro"><div style="font-size:2.6rem">⚡</div><div><b>3 minutes • 10 questions • 1 point par bonne réponse</b><div class="small">Tu peux modifier tes réponses avant de valider. Le chronomètre démarre au premier clic sur « Lancer le défi ».</div></div><div style="margin-left:auto"><span class="pill" style="background:#e5eddf;color:#244b36">⏱ <span id="qtime">03:00</span></span></div></div>
+<div class="track" style="margin:14px 0"><span id="qbar" style="width:0%"></span></div>
+<div id="quizAll"></div>
+<div class="card"><div class="feedback" id="qfeedback">Prêt·e ? Les dix questions sont déjà chargées.</div><button id="quizStart" onclick="startFastQuiz()">⚡ Lancer le défi</button> <button class="gold" id="quizSubmit" onclick="submitFastQuiz()" disabled>Valider mes réponses</button></div>
+</section>
+
+<section class="panel" id="p9">
+<h2>9. Mission finale — Fouille du bâtiment et diagnostic</h2>
+<p>Le chef d'exploitation te demande d'inspecter le stock avant de décider quoi faire. Tu es l’enquêteur·rice de l’exploitation. Clique sur les 6 pastilles jaunes pour examiner le fourrage, les traces au sol, la bâche et les mesures. Chaque découverte remplit ton carnet. Trouve au moins 4 indices, puis rédige un rapport clair au chef d’exploitation.</p>
+<div class="mission-board">
+<div>
+<div class="scene scene-final">
+<svg viewBox="0 0 820 440" role="img" aria-label="Grange lumineuse avec tas de fourrage, bottes, bâche et six indices à examiner">
+<defs><linearGradient id="barnwall" x2="0" y2="1"><stop stop-color="#fff0d0"/><stop offset="1" stop-color="#d8b98a"/></linearGradient><linearGradient id="hay" x2="0" y2="1"><stop stop-color="#e7c96e"/><stop offset="1" stop-color="#a77c39"/></linearGradient><filter id="barnshadow"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".22"/></filter></defs>
+<rect width="820" height="440" fill="#c9e4ed"/><circle cx="730" cy="58" r="28" fill="#ffdb7c"/>
+<path d="M0 275Q150 245 290 280T560 270T820 275V440H0Z" fill="#91b76f"/>
+<!-- charpente / grange -->
+<path d="M55 160L410 12L765 160V400H55Z" fill="#9b563f" stroke="#653c2e" stroke-width="13"/>
+<path d="M30 165L410 0L790 165" fill="none" stroke="#513e32" stroke-width="22"/>
+<path d="M112 175L410 58L708 175V400H112Z" fill="url(#barnwall)" stroke="#754b36" stroke-width="8"/>
+<path d="M135 178L410 75L685 178" fill="none" stroke="#74523c" stroke-width="11"/>
+<!-- poutres -->
+<path d="M180 155V390M640 155V390M410 86V390" stroke="#8b6042" stroke-width="13" opacity=".8"/>
+<path d="M180 180L410 290L640 180" fill="none" stroke="#9b714d" stroke-width="8"/>
+<!-- tas de fourrage -->
+<g filter="url(#barnshadow)"><path d="M140 355Q175 255 290 250Q390 210 475 275Q535 305 545 370Z" fill="url(#hay)" stroke="#886533" stroke-width="6"/><path d="M175 340Q265 285 355 320T510 340M210 300Q290 270 365 300" fill="none" stroke="#f4dc8c" stroke-width="7" stroke-linecap="round"/><path d="M165 355Q230 330 300 355T490 355" fill="none" stroke="#98743c" stroke-width="4"/></g>
+<!-- bottes rondes -->
+<g fill="#d8b65f" stroke="#8e6d3c" stroke-width="5"><circle cx="590" cy="330" r="47"/><circle cx="690" cy="330" r="47"/><circle cx="640" cy="250" r="43"/></g>
+<g fill="none" stroke="#a17b42" stroke-width="4"><circle cx="590" cy="330" r="31"/><circle cx="690" cy="330" r="31"/><circle cx="640" cy="250" r="28"/></g>
+<!-- bâche roulée / fissure -->
+<path d="M118 228Q260 165 440 225" fill="none" stroke="#426f9b" stroke-width="19" stroke-linecap="round"/>
+<path d="M118 228Q260 165 440 225" fill="none" stroke="#a9c7d8" stroke-width="4" stroke-dasharray="13 8"/>
+<!-- sol et traces de roues -->
+<path d="M0 398Q160 378 300 400T820 390V440H0Z" fill="#6f914e"/>
+<path d="M30 415Q110 390 190 415M30 430Q110 405 190 430" stroke="#536f3f" stroke-width="9" fill="none"/>
+<!-- hotspots interactifs avec loupe -->
+<g class="scene-hot" onclick="finalInspect('odeur')" tabindex="0" role="button" aria-label="Examiner l'odeur du fourrage"><circle class="hot-ring" cx="300" cy="275" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="300" y="283" text-anchor="middle" font-size="24">1</text></g>
+<g class="scene-hot" onclick="finalInspect('terre')" tabindex="0" role="button" aria-label="Examiner les traces de terre"><circle class="hot-ring" cx="110" cy="400" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="110" y="408" text-anchor="middle" font-size="24">2</text></g>
+<g class="scene-hot" onclick="finalInspect('air')" tabindex="0" role="button" aria-label="Examiner une poche d'air"><circle class="hot-ring" cx="440" cy="210" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="440" y="218" text-anchor="middle" font-size="24">3</text></g>
+<g class="scene-hot" onclick="finalInspect('ph')" tabindex="0" role="button" aria-label="Lire le résultat pH"><circle class="hot-ring" cx="520" cy="360" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="520" y="368" text-anchor="middle" font-size="24">4</text></g>
+<g class="scene-hot" onclick="finalInspect('temperature')" tabindex="0" role="button" aria-label="Mesurer la température"><circle class="hot-ring" cx="640" cy="250" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="640" y="258" text-anchor="middle" font-size="24">5</text></g>
+<g class="scene-hot" onclick="finalInspect('bache')" tabindex="0" role="button" aria-label="Examiner la bâche"><circle class="hot-ring" cx="220" cy="190" r="23" fill="#f4c95c" stroke="#fff" stroke-width="4"/><text x="220" y="198" text-anchor="middle" font-size="24">6</text></g>
+<text x="410" y="430" text-anchor="middle" fill="#fff" font-size="16" font-weight="900" stroke="#36543c" stroke-width="3" paint-order="stroke">GRANGE DE L’EXPLOITATION • 6 ZONES À EXAMINER</text>
+</svg></div>
+<div class="scene-caption"><span class="magnifier-tip">🔎 Loupe d’enquête : clique sur les pastilles numérotées.</span><span id="finalFoundCount">0 / 6 indices</span></div>
+<div class="detail-card" id="finalEvidenceDetail"><h3>Journal d'enquête</h3><p>Les zones cliquables contiennent les observations et les résultats d'analyse.</p></div>
+</div>
+<div class="card"><h3>🗂️ Ton carnet de preuves</h3><p class="small">Les indices découverts s’ajoutent ici. Utilise-les pour justifier ton diagnostic.</p><div id="finalEvidenceList" class="found-list"><span class="clue">En attente des découvertes</span></div><hr>
+<h3>Rapport au chef d'exploitation</h3><label><b>Causes probables</b><textarea id="finalcause" placeholder="Appuie-toi sur les indices trouvés : contamination, air, tassement, humidité…"></textarea></label><label><b>Conséquences pour le fourrage et les animaux</b><textarea id="finalcons" placeholder="Explique les risques pour la fermentation, la valeur nutritive et l'appétence…"></textarea></label><label><b>Actions correctives et préventives</b><textarea id="finalsol" placeholder="Propose des mesures concrètes pour le prochain chantier et la gestion du silo…"></textarea></label><button onclick="validateFinal()">Soumettre le rapport</button><div id="finalfeed" class="feedback"></div></div>
+</div>
+<div class="card" id="certificate" style="display:none"><h3>🏆 Rapport transmis — Mission accomplie</h3><p>Tu as mené l'inspection et proposé un plan d'action argumenté.</p><span class="badge">Expert Ensilage</span><p id="finalscore"></p><button class="gold" onclick="window.print()">Imprimer mon bilan</button></div>
+<div class="source"><b>Références mobilisées :</b> ANSES, <a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">Bonnes pratiques de fabrication de l’ensilage</a> (2004), qualité de conservation et valeur nutritive ; ARVALIS, <a href="https://www.arvalis.fr/infos-techniques/un-diagnostic-rapide-de-letat-de-conservation-de-lensilage-de-mais" target="_blank" rel="noopener">Un diagnostic rapide de l’état de conservation de l’ensilage de maïs</a> — observations et analyses.</div>
+</section>
+</main><footer>Mission Ensilage • Ressource pédagogique interactive • Les valeurs du simulateur sont indicatives et ne remplacent pas une analyse de laboratoire ni un conseil technique.</footer>
+<script>
+const names=['Briefing','Découverte du silo','Les 4 phases','Analyse documentaire','Escape game','Laboratoire','Butyrique','Conséquences','Challenge chrono','Mission finale'];
+let unlocked=0,done=new Set(),xp=0,seconds=3000,sound=false;
+const tabs=document.getElementById('tabs');
+names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.id='tab'+i;b.onclick=()=>go(i);tabs.appendChild(b)});
+function go(i){if(i>unlocked)return;document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p'+i).classList.add('active');document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));window.scrollTo({top:0,behavior:'smooth'})}
+function update(){document.querySelectorAll('nav button').forEach((b,i)=>b.disabled=i>unlocked);document.getElementById('xp').textContent=xp;document.getElementById('rank').textContent=xp>=100?'Expert Ensilage':xp>=55?'Technicien·ne':xp>=25?'Observateur·rice':'Apprenti';document.getElementById('bar').style.width=(done.size/9*100)+'%';localStorage.setItem('missionEnsilage',JSON.stringify({unlocked,done:[...done],xp}))}
+function complete(i){if(!done.has(i)){done.add(i);xp+=10;unlocked=Math.max(unlocked,Math.min(9,i+1));update()} }
+function fact(k){let data={bache:['🟦 Bâche de couverture','Une bâche bien plaquée et lestée limite les entrées d’air. Un défaut d’étanchéité peut provoquer échauffement et pertes.'],tracteur:['🚜 Récolte et chantier','Récolter au bon stade et limiter le délai avant la mise en silo. Un chantier rapide réduit les pertes et facilite une bonne conservation.'],bache:['🟦 Bâche étanche','La bâche limite l’entrée d’oxygène. Elle doit être posée rapidement, bien plaquée et maintenue pour éviter les infiltrations d’air et d’eau.'],tas:['🌾 Masse de fourrage','Les sucres solubles du fourrage servent de substrat aux microorganismes qui réalisent les fermentations.'],tassement:['🚜 Tassement','Le tassement chasse l’air emprisonné. Il favorise le passage vers un milieu anaérobie et limite l’échauffement.'],ph:['🧪 Sonde pH','Le pH doit rapidement descendre sous le repère de 4,5 pour assurer une bonne conservation dans le contexte présenté.'],attention:['⚠️ Point de vigilance','La terre peut apporter des spores de bactéries butyriques. Éviter de souiller le fourrage lors de la récolte et du chargement.']};document.getElementById('factbox').innerHTML='<h3>'+data[k][0]+'</h3><p>'+data[k][1]+'</p>'}
+const phases={1:['Acidification','Au début, les microorganismes présents utilisent les sucres et produisent des acides. L’oxygène résiduel est consommé. Les coliformes sont des bactéries aérobies facultatives : elles peuvent se développer avec ou sans oxygène.','Pourquoi le pH commence-t-il à baisser ?','Parce que des acides sont produits.'],2:['Fermentation lactique','Quand les conditions deviennent anaérobies, les bactéries lactiques se développent et transforment les sucres en acide lactique. Cette production fait baisser le pH.','Quel est le principal acide recherché ?','L’acide lactique.'],3:['Stabilisation','Quand le pH est suffisamment bas, l’activité de nombreux microorganismes est fortement freinée. Le silo reste stable tant qu’il demeure fermé et sans entrée d’air.','Quelle condition permet de maintenir cette stabilité ?','Maintenir l’étanchéité et éviter l’entrée d’oxygène.'],4:['Fermentations indésirables','Si l’acidification est insuffisante, si le fourrage est contaminé ou si les conditions sont défavorables, des fermentations indésirables peuvent se développer, notamment la fermentation butyrique.','Cite un facteur qui favorise le risque butyrique.','Par exemple : présence de terre, fourrage trop humide et acidification insuffisante.']};
+function phase(n){let d=phases[n];document.getElementById('phasebox').innerHTML='<h3>Phase '+n+' — '+d[0]+'</h3><p>'+d[1]+'</p><div class="callout"><b>Question :</b> '+d[2]+'<br><button class="secondary" onclick="this.nextElementSibling.hidden=false">Afficher la réponse</button><p hidden>'+d[3]+'</p></div>'}
+function quizDocs(){let ans=['a','b','a','b'],score=0;ans.forEach((v,i)=>{let x=document.querySelector('input[name=doc'+(i+1)+']:checked');if(x&&x.value===v)score++});document.getElementById('docfeed').textContent='Résultat : '+score+'/4. '+(score===4?'Excellent !': 'Relis les documents et retiens : les acides font diminuer le pH, et anaérobie signifie sans oxygène.') ;if(score>=3)complete(3)}
+function diagnostic(){let ok=document.getElementById('cause').value==='air'&&document.getElementById('acid').value==='lente'&&document.getElementById('risk').value==='but';document.getElementById('diagfeed').textContent=ok?'✅ Exact : trop d’air → acidification lente/insuffisante → risque de fermentation butyrique.':'Pas tout à fait. Repars de l’air résiduel : il gêne l’installation rapide des conditions de conservation.';if(ok)complete(4)}
+function simulate(){let h=+hum.value,t=+tass.value,a=+air.value;humv.textContent=h;tassv.textContent=t;airv.textContent=a;let ph=3.85+Math.max(0,h-65)*.025+(100-t)*.009+a*.008;ph=Math.min(6.4,ph);let risk=(h>72?2:0)+(t<55?2:0)+(a>40?2:0)+(ph>4.5?1:0);let r=risk>=5?'Élevé':risk>=3?'Modéré':'Faible';let keep=risk>=5?'Ensilage dégradé':risk>=3?'À surveiller':'Bonne conservation';phout.textContent=ph.toFixed(1);riskout.textContent=r;keepout.textContent=keep;qualitybar.style.width=Math.max(8,100-risk*15)+'%';qualitybar.style.background=risk>=5?'#b34c3f':risk>=3?'#d5a63d':'#5c8b4b';simtext.textContent=risk>=5?'Corrige l’humidité, améliore le tassement et limite l’air résiduel.':risk>=3?'Certains paramètres augmentent le risque : améliore le chantier et surveille le silo.':'Les paramètres choisis favorisent une bonne conservation dans ce modèle.'}
+// Simulateur remplacé par le laboratoire qualitatif de la version immersive.
+function butyric(){let ok=['but1','but2','but3'].every(id=>document.getElementById(id).value==='oui');butfeed.textContent=ok?'✅ Exact. Les trois facteurs peuvent favoriser une conservation défectueuse et le risque butyrique.':'Réessaie : terre, excès d’humidité et mauvais tassement sont des facteurs de risque.';if(ok)complete(6)}
+function economy(){let chosen=[...document.querySelectorAll('#impacts input:checked')].map(x=>x.value);let expected=['energie','proteine','appetence','gaspillage'];let score=expected.filter(x=>chosen.includes(x)).length-(chosen.includes('amelioration')?1:0);econfeed.textContent='Impacts correctement identifiés : '+Math.max(0,score)+'/4. Une fermentation butyrique peut dégrader la valeur nutritive, l’appétence et augmenter les refus.';if(score===4)complete(7)}
+const qs=[
+['Quel pH constitue le repère pédagogique de la mission ?',['5,1','4,5','7'],1,'4,5 est le repère retenu dans ce scénario, mais le seuil réel dépend notamment de la matière sèche et du fourrage.'],
+['Quelles bactéries réalisent la fermentation recherchée ?',['Bactéries lactiques','Bactéries butyriques','Moisissures'],0,'Les bactéries lactiques transforment les sucres en acides, notamment en acide lactique.'],
+['Comment limiter l’air emprisonné dans le silo ?',['Ajouter de la terre','Bien tasser et bâcher','Laisser le silo ouvert'],1,'Le tassement chasse l’air ; la bâche étanche limite son retour.'],
+['Pourquoi éviter de ramasser de la terre ?',['Elle peut apporter des spores butyriques','Elle augmente les sucres','Elle abaisse toujours le pH'],0,'La terre peut être une source de spores de bactéries butyriques.'],
+['Que signifie « anaérobie » ?',['Avec beaucoup d’oxygène','Sans ou presque sans oxygène','Très humide'],1,'L’anaérobiose correspond à un milieu privé d’oxygène.'],
+['Quel acide est principalement recherché lors de la fermentation lactique ?',['Acide lactique','Acide chlorhydrique','Acide citrique'],0,'Les bactéries lactiques produisent notamment de l’acide lactique.'],
+['Pourquoi le pH diminue-t-il ?',['Production d’acides','Hausse de température','Perte d’eau uniquement'],0,'La production d’acides entraîne une baisse du pH.'],
+['Quel signe peut évoquer une fermentation anormale ?',['Odeur désagréable','Couleur de la bâche','Tracteur propre'],0,'Une odeur anormale est un indice, mais elle ne suffit pas à identifier seule le germe responsable.'],
+['Quel est l’effet d’un bon tassement ?',['Chasser l’air','Ajouter de l’oxygène','Augmenter la contamination'],0,'Le tassement réduit la porosité et accélère l’installation de l’anaérobiose.'],
+['Quelle conséquence peut avoir une fermentation butyrique ?',['Perte de valeur alimentaire et d’appétence','Amélioration automatique de la qualité','Hausse garantie de l’énergie'],0,'Une fermentation butyrique peut dégrader la qualité et augmenter les pertes.']
+];
+let quizStarted=false,quizFinished=false,qleft=180,qtimer=null;
+function buildFastQuiz(){
+ const root=document.getElementById('quizAll'); if(!root || root.dataset.built==='1')return;
+ root.innerHTML=qs.map((q,i)=>'<div class="quiz-question"><div style="display:flex;justify-content:space-between;gap:10px"><b>Question '+(i+1)+'</b><span class="small">1 point</span></div><h3>'+q[0]+'</h3>'+q[1].map((s,j)=>'<label><input type="radio" name="fastq'+i+'" value="'+j+'"><span>'+s+'</span></label>').join('')+'<div class="small" id="qex'+i+'" hidden></div></div>').join('');
+ root.dataset.built='1';
+}
+function startFastQuiz(){
+ if(quizStarted)return;quizStarted=true;buildFastQuiz();
+ document.getElementById('quizStart').disabled=true;document.getElementById('quizSubmit').disabled=false;
+ qtimer=setInterval(()=>{qleft--;document.getElementById('qtime').textContent=String(Math.floor(qleft/60)).padStart(2,'0')+':'+String(qleft%60).padStart(2,'0');document.getElementById('qbar').style.width=((180-qleft)/180*100)+'%';if(qleft<=0){clearInterval(qtimer);submitFastQuiz(true)}},1000);
+}
+function submitFastQuiz(timeout=false){
+ if(!quizStarted||quizFinished)return;
+ quizFinished=true;if(qtimer)clearInterval(qtimer);
+ let score=0;
+ qs.forEach((q,i)=>{let picked=document.querySelector('input[name="fastq'+i+'"]:checked');let ok=!!picked&&+picked.value===q[2];if(ok)score++;let exp=document.getElementById('qex'+i);exp.hidden=false;exp.innerHTML=(ok?'✅ Bonne réponse. ':'❌ Réponse attendue : <b>'+q[1][q[2]]+'</b>. ')+q[3];});
+ document.querySelectorAll('#quizAll input').forEach(x=>x.disabled=true);
+ document.getElementById('quizSubmit').disabled=true;
+ document.getElementById('qbar').style.width='100%';
+ document.getElementById('qfeedback').textContent=(timeout?'Temps écoulé. ':'Défi terminé. ')+'Résultat : '+score+'/10. '+(score>=7?'Très bon travail !':'Relis les explications affichées sous les questions pour progresser.');
+ complete(8);playTone(score>=7?900:500,.2);
+}
+buildFastQuiz();
+document.getElementById('tab8').addEventListener('click',buildFastQuiz);
+document.getElementById('sound').onclick=function(){sound=!sound;this.textContent=sound?'🔊 Sons activés':'🔇 Sons désactivés';this.setAttribute('aria-pressed',sound)};
+setInterval(()=>{if(seconds>0){seconds--;clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}},1000);
+try{let s=JSON.parse(localStorage.getItem('missionEnsilage'));if(s){unlocked=Math.min(9,s.unlocked||0);done=new Set(s.done||[]);xp=s.xp||0;update()}}catch(e){}update();
+</script>
+<script>
+/* Sons réellement générés par le navigateur (aucun fichier audio externe). */
+let missionSound=false,audioCtx=null;
+const soundButton=document.getElementById('sound');
+soundButton.onclick=()=>{missionSound=!missionSound;soundButton.textContent=missionSound?'🔊 Sons activés':'🔇 Sons désactivés';soundButton.setAttribute('aria-pressed',String(missionSound));if(missionSound){playTone(660,.09);}};
+function playTone(freq=520,duration=.08){if(!missionSound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.scene-hot'))playTone(480,.045)});
+const siloData={
+tas:['🌾 Masse de fourrage','Le fourrage haché forme la masse à conserver. Les sucres solubles serviront de substrat aux fermentations. Vérifie la qualité de récolte et l’absence de souillures.','Récolte / substrat'],
+tracteur:['🚜 Tracteur tasseur','Le tassement chasse l’air emprisonné. Il faut avancer par couches régulières, sans aller trop vite : l’objectif est de limiter la porosité.','Tassement'],
+sonde:['🧪 Mesure du pH : 5,1','Le pH mesuré est supérieur au repère de cours de 4,5. Attention : l’interprétation du pH dépend de la matière sèche et du type de fourrage ; une mesure isolée ne suffit pas.','Analyse'],
+terre:['⚠️ Terre dans le fourrage','La terre peut apporter des spores de bactéries butyriques. Une coupe trop basse, des roues sales ou une aire de circulation boueuse augmentent le risque.','Contamination'],
+bache:['🟦 Bâche de fermeture','La bâche doit être posée rapidement, plaquée et lestée. Une fuite laisse pénétrer l’oxygène et favorise l’altération.','Étanchéité'],
+grange:['🏚️ Bâtiment de stockage','Observe l’organisation du chantier : propreté des abords, circulation des engins, sécurité et protection du fourrage.','Organisation']
+};
+let siloFound=new Set();
+function inspectSilo(k){let d=siloData[k];if(!d)return;siloFound.add(k);siloDetail.classList.add('found');siloDetail.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p><span class="clue">Indice ajouté : '+d[2]+'</span>';siloCount.textContent=siloFound.size+' / 6 observations relevées';siloClues.innerHTML=[...siloFound].map(x=>'<span class="clue">✓ '+siloData[x][2]+'</span>').join('');playTone(740,.1)}
+const phaseInfo=[
+{kick:'Phase 1 · premières heures',title:'Mise en silo : l’oxygène doit disparaître',text:'Après la récolte, le fourrage contient encore de l’air. Les cellules végétales et des microorganismes respirent et consomment l’oxygène. Un tassement régulier et une fermeture rapide permettent d’installer progressivement un milieu pauvre en oxygène.',caption:'L’oxygène résiduel est consommé : la masse devient progressivement anaérobie.',q:'Quel est l’objectif principal du tassement ?',answers:['Ajouter de l’air entre les brins','Chasser l’air et réduire la porosité','Faire sécher complètement le fourrage'],correct:1,source:'<a href="https://www.arvalis.fr/infos-techniques/reussir-son-chantier-densilage" target="_blank" rel="noopener">ARVALIS, Réussir son chantier d’ensilage</a> ; <a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">ANSES (2004), partie 2.1 : présence d’oxygène</a>.'},
+{kick:'Phase 2 · premiers jours',title:'Fermentation : les bactéries acidifient le fourrage',text:'Dans un milieu devenu pauvre en oxygène, les bactéries lactiques utilisent les sucres solubles et produisent surtout de l’acide lactique. Les acides s’accumulent et le pH diminue. Des entérobactéries peuvent intervenir au début ; les populations évoluent au cours de l’acidification.',caption:'Les sucres sont transformés en acides : le pH baisse progressivement.',q:'Pourquoi le pH diminue-t-il ?',answers:['Parce que les bactéries produisent des acides','Parce que le fourrage devient plus froid','Parce que l’oxygène se transforme en sucre'],correct:0,source:'<a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">ANSES (2004), activité bactérienne : entérobactéries et bactéries lactiques</a> ; <a href="https://www.arvalis.fr/file-download/download/public/259489" target="_blank" rel="noopener">ARVALIS, De la fauche au silo (2025)</a>.'},
+{kick:'Phase 3 · silo fermé',title:'Stabilisation : le fourrage se conserve',text:'Lorsque l’acidification est suffisante, le pH bas freine le développement de nombreux microorganismes indésirables. Le silo reste stable si l’anaérobiose est maintenue : bâche étanche, absence de trous et bonne gestion du front d’attaque.',caption:'Silo fermé et étanche : l’activité microbienne est fortement ralentie.',q:'Que faut-il faire pour maintenir la stabilisation ?',answers:['Ouvrir régulièrement la bâche','Laisser entrer un peu d’air','Maintenir une fermeture étanche'],correct:2,source:'<a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">ANSES (2004), pH de stabilité et valeur d’acidification</a> ; <a href="https://www.arvalis.fr/infos-techniques/et-si-le-bon-dimensionnement-des-silos-etait-le-meilleur-conservateur" target="_blank" rel="noopener">ARVALIS, Silo maïs : optimiser la conservation</a>.'},
+{kick:'Phase 4 · ouverture / défauts',title:'Dégradation : les fermentations indésirables reprennent',text:'Une entrée d’air pendant le stockage ou au front d’attaque favorise levures et moisissures et peut provoquer un échauffement. Une contamination par la terre, un fourrage trop humide et une acidification insuffisante peuvent aussi favoriser les bactéries butyriques. Cette phase n’est pas une étape souhaitable : c’est une déviation ou une altération.',caption:'L’air et/ou une mauvaise fermentation peuvent provoquer échauffement et pertes.',q:'Quel facteur peut favoriser le risque butyrique ?',answers:['Terre contaminant le fourrage','Bâche étanche et silo propre','Tassement soigné'],correct:0,source:'<a href="https://anses.fr/fr/system/files/ALAN-Ra-ensilage.pdf" target="_blank" rel="noopener">ANSES (2004), parties 2.3 et 4.2 : bactéries et contamination butyriques</a> ; <a href="https://www.arvalis.fr/infos-techniques/reussir-son-chantier-densilage" target="_blank" rel="noopener">ARVALIS, Réussir son chantier d’ensilage</a>.'}
+];
+let phaseDone=new Set();
+function showPhase(i){let d=phaseInfo[i];document.querySelectorAll('.time-node').forEach((b,j)=>b.classList.toggle('active',i===j));phaseKicker.textContent=d.kick;phaseTitle.textContent=d.title;phaseText.textContent=d.text;phaseCaption.textContent=d.caption;phaseSource.innerHTML='<b>Bibliographie de cette phase :</b> '+d.source;phaseMeter.style.width=((i+1)*25)+'%';phaseAnim.innerHTML=i===0?'<div class="bubble">O₂</div><div class="bubble">O₂</div><div class="bubble">🌿</div><p><b>Oxygène consommé dans la masse.</b></p>':i===1?'<div class="bubble">🍬</div><span class="arrow">→</span><div class="bubble">🦠</div><span class="arrow">→</span><div class="bubble">🧪</div><p><b>Production d’acides : pH en baisse.</b></p>':i===2?'<div class="bubble">🔒</div><div class="bubble">🌾</div><div class="bubble">🟢</div><p><b>Milieu stable tant que le silo reste étanche.</b></p>':'<div class="bubble">💨</div><div class="bubble">🔥</div><div class="bubble">⚠️</div><p><b>Entrée d’air / défaut de conservation : échauffement et pertes.</b></p>';phaseQuestion.textContent=d.q;phaseAnswers.innerHTML=d.answers.map((a,j)=>'<label style="display:block"><input type="radio" name="phaseAnswer" value="'+j+'"> '+a+'</label>').join('')+'<button class="secondary" onclick="checkPhase('+i+')">Vérifier</button>';phaseFeedback.textContent='';playTone(600+i*70,.08)}
+function checkPhase(i){let v=document.querySelector('input[name=phaseAnswer]:checked');if(!v){phaseFeedback.textContent='Choisis une réponse.';return}if(+v.value===phaseInfo[i].correct){phaseFeedback.textContent='✓ Exact. '+phaseInfo[i].source;phaseDone.add(i);playTone(820,.12);if(phaseDone.size===4)complete(2)}else{phaseFeedback.textContent='Pas encore : relis la fiche et observe le schéma.';playTone(220,.15)}}
+function checkEscape(){let c=escapeCause.value,e=escapeEffect.value,r=escapeRisk.value;let ok=c==='air'&&e==='slow'&&r==='bad';[['chain1',c==='air'?'Tassement insuffisant / air':'Cause à revoir'],['chain2',e==='slow'?'Anaérobiose et acidification retardées':'Mécanisme à revoir'],['chain3',r==='bad'?'Échauffement / flores indésirables':'Conséquence à revoir']].forEach(([id,t])=>{document.getElementById(id).innerHTML=t;document.getElementById(id).classList.toggle('active',ok)});escapeFeedback.textContent=ok?'✓ Chaîne cohérente ! Attention : le butyrique dépend également de la contamination et de l’humidité.':'La chaîne n’est pas encore cohérente. Cherche le lien entre air résiduel, installation de l’anaérobiose et conservation.';if(ok){complete(4);playTone(880,.16)}}
+function runLab(){let h=+labHum.value,t=+labTass.value,a=+labAir.value,soil=+labTerre.value;labHumVal.textContent=h+' %';labTassVal.textContent=t+' / 100';labAirVal.textContent=a+' / 100';labTerreVal.textContent=soil+' / 100';let airRisk=(100-t)*.45+a*.55,ana=airRisk<30?'Favorable':airRisk<58?'Moyenne':'Défavorable';let but=(h>72?2:0)+(soil>45?2:0)+(t<45?1:0)+(a>55?1:0);let r=but>=4?'Élevé':but>=2?'Modéré':'Faible';labAna.textContent=ana;labBut.textContent=r;labRisk.textContent=(airRisk>60||but>=4)?'Élevé':(airRisk>35||but>=2)?'Modéré':'Faible';labBar.style.width=Math.min(100,Math.round((airRisk*.55+but*10)))+'%';labBar.style.background=labRisk.textContent==='Élevé'?'#b34c3f':labRisk.textContent==='Modéré'?'#d5a63d':'#5c8b4b';labAdvice.textContent=labRisk.textContent==='Élevé'?'Priorité : limiter la terre, adapter l’humidité à la culture, tasser soigneusement et fermer hermétiquement.':labRisk.textContent==='Modéré'?'Améliore les paramètres les plus défavorables et contrôle le silo à l’ouverture.':'Les choix saisis vont dans le sens d’une bonne maîtrise. Vérifie tout de même les conditions réelles et les analyses.'}
+runLab();
+function checkButyricCase(){let ids=['A','B','C','D'];let ok=ids.every(id=>document.querySelector('input[name=clue'+id+']:checked')?.value==='risk');butyricCaseFeedback.textContent=ok?'✓ Les quatre facteurs sont bien repérés. Le risque résulte d’une combinaison de contamination et de conditions de fermentation défavorables.':'Certaines réponses sont à revoir. La terre peut apporter des spores ; humidité, tassement et acidification influencent aussi la conservation.';if(ok)playTone(830,.12)}
+function checkPrevention(){let vals=[...document.querySelectorAll('#preventionChoices input:checked')].map(x=>x.value);let expected=['cut','clean','tamp','seal'];let ok=expected.every(x=>vals.includes(x))&&!vals.includes('soil')&&vals.length===4;preventionFeedback.textContent=ok?'✓ Plan de prévention cohérent : limiter la terre, garder le chantier propre, tasser et fermer hermétiquement.':'Sélectionne les quatre bonnes pratiques et écarte le ramassage volontaire de terre.';if(ok)complete(6)}
+const finalData={odeur:['👃 Odeur anormale','Une odeur désagréable peut évoquer une déviation fermentaire. Elle ne suffit pas à identifier seule le microorganisme en cause.','Indice sensoriel'],terre:['🟤 Terre sur les roues / au sol','La terre est une source possible de spores butyriques. Elle peut contaminer le fourrage pendant la récolte ou le transport.','Contamination'],air:['💨 Poche d’air sous la bâche','Une entrée d’air favorise l’activité des levures et moisissures, l’échauffement et les pertes. Elle peut retarder la mise en anaérobiose.','Oxygène'],ph:['🧪 Résultat d’analyse : pH 5,1','Le pH est au-dessus du repère pédagogique de 4,5 donné dans le cours. L’interprétation réelle dépend de la matière sèche et du type de fourrage.','pH élevé'],temperature:['🌡️ Température anormalement élevée','L’échauffement peut signaler une activité microbienne et des pertes de matière sèche. Il faut examiner la zone et le contexte.','Échauffement'],bache:['🟦 Bâche mal plaquée','Une bâche mal plaquée ou percée permet des entrées d’air et d’eau. L’étanchéité est indispensable à la conservation.','Défaut d’étanchéité']};
+let finalFound=new Set();
+function finalInspect(k){let d=finalData[k];finalFound.add(k);finalEvidenceDetail.classList.add('found');finalEvidenceDetail.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p><span class="clue">Pièce à conviction : '+d[2]+'</span>';finalFoundCount.textContent=finalFound.size+' / 6 indices';finalEvidenceList.innerHTML=[...finalFound].map(x=>'<span class="clue">✓ '+finalData[x][2]+'</span>').join('');playTone(760,.1)}
+function validateFinal(){let a=finalcause.value.toLowerCase(),b=finalcons.value.toLowerCase(),c=finalsol.value.toLowerCase();let cause=/(terre|air|tass|hum|bâch|bache|étanch|etanch)/.test(a),cons=/(butyr|ferment|acid|ph|odeur|échauff|echauff|nutrit|appét|appet|perte)/.test(b),sol=/(tass|bâch|bache|terre|propre|étanch|etanch|air|récol|recol|hauteur|hum)/.test(c);let n=[cause,cons,sol].filter(Boolean).length;let evidenceOk=finalFound.size>=4;finalfeed.textContent='Évaluation : '+n+'/3 critères rédactionnels. Indices trouvés : '+finalFound.size+'/6. '+(!evidenceOk?'Explore encore au moins quatre zones. ':'')+(n===3&&evidenceOk?'Rapport recevable : causes, conséquences et solutions sont argumentées.':'Complète ton rapport en reliant explicitement les observations aux conséquences et aux actions.');if(n===3&&evidenceOk){complete(9);certificate.style.display='block';finalscore.textContent='Expérience : '+xp+' XP • 3 critères validés • '+finalFound.size+' indices relevés.';playTone(950,.25)}}
+</script>
+</body></html>
